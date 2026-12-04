@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Loan Payment Tracker — PAYMENT_TRACKER-2026</title>
+  <title>Kashti 🤝 Sayyam Collections  Loan Payment Tracker — PAYMENT_TRACKER</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -44,7 +44,7 @@
             </div>
             <div>
               <h1 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900">
-                Loan Payment Tracker
+                Kashti 🤝 Sayyam Collections Loan Payment Tracker
               </h1>
               <p class="text-xs text-slate-500">
                 Sheet: <span class="font-semibold text-slate-700">PAYMENT_TRACKER-2026</span>
@@ -321,9 +321,11 @@
             <h3 class="text-sm font-bold text-slate-900">Recent Submissions</h3>
             
           </div>
-          <div id="agentRecentSubmissions" class="space-y-2.5 text-xs">
-            <!-- Rendered by JS -->
+          <div class="flex gap-2 mb-3">
+            <input id="myEmpInput" type="text" placeholder="Your EMP ID" onkeydown="if(event.key==='Enter'){event.preventDefault();loadMySubs();}" class="flex-1 min-w-0 rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold uppercase text-slate-900 outline-none focus:border-brand-600 focus:ring-4 focus:ring-brand-600/15" />
+            <button type="button" onclick="loadMySubs()" class="px-4 py-2 rounded-xl text-sm font-bold text-white bg-brand-700 hover:bg-brand-800 transition">Search</button>
           </div>
+          <div id="agentRecentSubmissions" class="space-y-2.5 text-xs max-h-[460px] overflow-y-auto"></div>
         </div>
       </div>
     </section>
@@ -621,29 +623,23 @@
       try {
         const d = await api({ action: 'list', ...auth });
         if (!d.ok) { adminLogout(); openAdminLogin(); return; }
-        const old = {}; state.records.forEach((r) => { if (r.screenshotDataUrl) old[r.id] = r.screenshotDataUrl; });
-        state.records = d.records.map((r) => ({ ...r, screenshotDataUrl: old[r.id] || null, screenshotDeleted: r.status === 'approved',
+        const old = {}, sv = {}; state.records.forEach((r) => { if (r.screenshotDataUrl) old[r.id] = r.screenshotDataUrl; if (r.saving) sv[r.id] = true; });
+        state.records = d.records.map((r) => ({ ...r, saving: !!sv[r.id], screenshotDataUrl: old[r.id] || null, screenshotDeleted: r.status === 'approved',
           sheetSavedLabel: r.status === 'approved' ? 'Saved in Google Sheet' : 'Pending Admin OK' }));
         renderAll();
         if (reveal) document.getElementById('view-admin').classList.remove('hidden');
-        state.records.filter((r) => r.hasShot && !r.screenshotDataUrl).forEach(async (r) => {
-          try {
-            const sh = await api({ action: 'shot', id: r.id, ...auth });
-            if (sh.ok) { r.screenshotDataUrl = sh.dataUrl; renderAdminView(); }
-          } catch (x) {}
-        });
       } catch (err) { showToast('warning', 'Could not load from Google Sheet: ' + err.message); }
     }
     function resetSampleData() {}
 
-    function compressImage(dataUrl) {
+    function compressImage(dataUrl, max = 1100, q = 0.65) {
       return new Promise((resolve) => {
         const img = new Image();
         img.onload = () => {
-          const k = Math.min(1, 1280 / Math.max(img.width, img.height));
+          const k = Math.min(1, max / Math.max(img.width, img.height));
           const c = document.createElement('canvas'); c.width = img.width * k; c.height = img.height * k;
           c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-          resolve(c.toDataURL('image/jpeg', 0.7));
+          resolve(c.toDataURL('image/jpeg', q));
         };
         img.onerror = () => resolve(dataUrl);
         img.src = dataUrl;
@@ -791,7 +787,7 @@
       loanIdEl.value = customer.loanId || '';
       loanAmtEl.value = customer.cxLoanAmount ?? '';
       const empEl = document.getElementById('empIdInput');
-      if (empEl && customer.empId) empEl.value = customer.empId;
+      if (empEl && customer.empId && !getSavedEmp() && !empEl.value) empEl.value = customer.empId;
 
       if (highlight) {
         [nameEl, loanIdEl, loanAmtEl].forEach((el) => {
@@ -936,6 +932,7 @@
         empId,
         payDate,
         loanStatus,
+        reqId: 'r' + Date.now() + Math.random().toString(36).slice(2, 8),
         screenshotDataUrl: state.attachedFile.dataUrl,
         screenshotName: state.attachedFile.name,
       };
@@ -948,13 +945,15 @@
       if (btn) { btn.disabled = true; btn.style.opacity = '0.6'; }
       try {
         const shot = await compressImage(draft.screenshotDataUrl);
-        const d = await api(null, { action: 'submit', confirmDuplicate, ...draft, screenshot: shot });
+        const thumb = await compressImage(draft.screenshotDataUrl, 220, 0.5);
+        const { screenshotDataUrl, ...rest } = draft;
+        const d = await api(null, { action: 'submit', confirmDuplicate, ...rest, screenshot: shot, thumb });
         if (d.duplicate) {
           state.pendingDuplicateItem = { submissionDraft: draft, existingDuplicate: { id: 'earlier entry', submittedAt: 'earlier' } };
           openDuplicatePopup(draft, state.pendingDuplicateItem.existingDuplicate);
         } else if (d.ok) {
           state.records.unshift({ ...draft, id: d.id, submittedAt: d.submittedAt, status: d.isDuplicate ? 'duplicate_flagged' : 'pending', isDuplicate: d.isDuplicate, screenshotDataUrl: null, sheetSavedLabel: 'Sent to Admin' });
-          resetAgentForm(true); renderAll();
+          saveEmp(draft.empId); resetAgentForm(true); renderAll(); loadMySubs();
           showToast(d.isDuplicate ? 'warning' : 'success', d.isDuplicate ? 'Duplicate payment detected! Held for Admin review: ' + d.id : 'Payment ' + d.id + ' submitted for Admin review.');
         } else {
           showAgentError('Could not submit (' + (d.error || 'server error') + ').');
@@ -1024,6 +1023,14 @@
       }
     }
 
+    const EMP_KEY = 'payment_tracker_agent_emp';
+    function getSavedEmp() { try { return localStorage.getItem(EMP_KEY) || ''; } catch (e) { return ''; } }
+    function saveEmp(v) { try { localStorage.setItem(EMP_KEY, v); } catch (e) {} }
+    function fillSavedEmp() {
+      const v = getSavedEmp(); if (!v) return;
+      ['empIdInput', 'myEmpInput'].forEach((id) => { const el = document.getElementById(id); if (el) el.value = v; });
+    }
+
     function setDefaultDate() {
       const d = new Date(), p = (n) => String(n).padStart(2, '0');
       document.getElementById('payDateInput').value = d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
@@ -1032,6 +1039,7 @@
     function resetAgentForm(clearImage) {
       document.getElementById('agentPaymentForm').reset();
       setDefaultDate();
+      fillSavedEmp();
       document.getElementById('agentFormError').classList.add('hidden');
       document.getElementById('cxFetchHint').innerHTML =
         'Enter the CX Number to auto-fill details from the loan sheet.';
@@ -1056,19 +1064,29 @@
 
     async function handleAdminOkClick(recordId) {
       const rec = state.records.find((r) => r.id === recordId);
-      if (!rec) return;
+      if (!rec || rec.saving) return;   // already saving: ignore extra clicks
+      const sel = document.getElementById('status-' + rec.id);
+      const loanStatus = (sel && sel.value) || rec.loanStatus || 'Part Payment';
+      rec.saving = true; closeScreenshotModal(); renderAdminView();
       try {
-        const d = await api(null, { action: 'approve', id: rec.id, loanStatus: (document.getElementById('status-' + rec.id) || {}).value || 'Part Payment', ...getAuth() });
-        if (!d.ok) { showToast('warning', 'Not saved: ' + (d.error || 'server error')); return; }
-      } catch (err) { showToast('warning', 'Save failed: ' + err.message); return; }
-      closeScreenshotModal();
-      showToast('success', `Saved to Google Sheet and screenshot deleted: ${rec.id} (${rec.cxName}).`);
-      refreshRecords();
+        const d = await api(null, { action: 'approve', id: rec.id, loanStatus, ...getAuth() });
+        if (!d.ok) { rec.saving = false; renderAdminView(); showToast('warning', 'Not saved: ' + (d.error || 'server error')); return; }
+      } catch (err) {
+        rec.saving = false; showToast('warning', 'Connection problem. Checking the sheet before you retry...'); refreshRecords(false); return;
+      }
+      state.records = state.records.filter((r) => r.id !== rec.id);
+      renderAll();
+      showToast('success', `Saved to Google Sheet: ${rec.id} (${rec.cxName}). Screenshot deleted.`);
     }
 
-    function openScreenshotModal(recordId) {
+    async function openScreenshotModal(recordId) {
       const rec = state.records.find((r) => r.id === recordId);
-      if (!rec || !rec.screenshotDataUrl) { showToast('info', 'Screenshot is still loading, try again.'); return; }
+      if (!rec) return;
+      if (!rec.screenshotDataUrl) {
+        showToast('info', 'Loading screenshot...');
+        try { const sh = await api({ action: 'shot', id: rec.id, ...getAuth() }); if (sh.ok) rec.screenshotDataUrl = sh.dataUrl; } catch (e) {}
+        if (!rec.screenshotDataUrl) { showToast('warning', 'Could not load screenshot.'); return; }
+      }
 
       document.getElementById('zoomModalTitle').textContent = `${rec.cxName} — CX ${rec.cxNumber}`;
       document.getElementById('zoomModalSubtitle').textContent = `Loan ID: ${rec.loanId} · Collected: ${formatINR(rec.collectedAmount)} · EMP: ${rec.empId}`;
@@ -1146,38 +1164,28 @@
       ).join('');
     }
 
+    async function loadMySubs() {
+      const el = document.getElementById('myEmpInput');
+      const emp = (el.value || '').trim().toUpperCase(); el.value = emp;
+      if (!emp) { showToast('info', 'Enter your EMP ID first.'); return; }
+      saveEmp(emp);
+      const emp2 = document.getElementById('empIdInput'); if (emp2 && !emp2.value) emp2.value = emp;
+      document.getElementById('agentRecentSubmissions').innerHTML = '<p class="text-slate-500">Loading...</p>';
+      try {
+        const d = await api({ action: 'byemp', empId: emp });
+        state.my = d.ok ? d : null;
+      } catch (err) { state.my = null; document.getElementById('agentRecentSubmissions').innerHTML = '<p class="text-rose-700">Could not load. Check internet and try again.</p>'; return; }
+      renderAgentRecentSubmissions();
+    }
+
     function renderAgentRecentSubmissions() {
-      const container = document.getElementById('agentRecentSubmissions');
-      if (!container) return;
-
-      if (!state.records.length) {
-        container.innerHTML = '<p class="text-slate-500">No submissions yet.</p>';
-        return;
-      }
-
-      container.innerHTML = state.records
-        .slice(0, 4)
-        .map((r) => {
-          const badgeClass =
-            r.status === 'approved'
-              ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-              : r.isDuplicate
-                ? 'bg-rose-50 text-rose-700 border-rose-200'
-                : 'bg-amber-50 text-amber-800 border-amber-200';
-          const badgeText =
-            r.status === 'approved' ? 'Approved' : r.isDuplicate ? 'Duplicate Flagged' : 'Pending OK';
-
-          return `
-            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <p class="font-bold text-slate-900 truncate">CX ${escapeHtml(r.cxNumber)} · ${escapeHtml(r.cxName)}</p>
-                <p class="text-[11px] text-slate-500 tabular-nums">${formatINR(r.collectedAmount)} · EMP ${escapeHtml(r.empId)} · ${escapeHtml(r.submittedAt)}</p>
-              </div>
-              <span class="px-2 py-0.5 rounded-full text-[11px] font-bold border shrink-0 ${badgeClass}">${badgeText}</span>
-            </div>
-          `;
-        })
-        .join('');
+      const box = document.getElementById('agentRecentSubmissions'); if (!box) return;
+      const d = state.my;
+      if (!d) { box.innerHTML = '<p class="text-slate-500">Enter your EMP ID and press Search to see your pending and collected payments.</p>'; return; }
+      const pTotal = d.pending.reduce((s, r) => s + r.amount, 0), dTotal = d.done.reduce((s, r) => s + r.amount, 0);
+      const pend = d.pending.map((r) => `<div class="p-3 rounded-xl bg-amber-50/60 border border-amber-200 flex justify-between gap-2"><div class="min-w-0"><p class="font-bold text-slate-900 truncate">${escapeHtml(r.cxName)}</p><p class="text-slate-500 tabular-nums">${escapeHtml(r.cxNumber)} · ${escapeHtml(r.submittedAt)}</p></div><div class="text-right shrink-0"><p class="font-extrabold text-emerald-700 tabular-nums">${formatINR(r.amount)}</p><p class="text-[11px] font-bold ${r.isDuplicate ? 'text-rose-700' : 'text-amber-800'}">${r.isDuplicate ? 'Duplicate - Pending' : 'Pending OK'}</p></div></div>`).join('') || '<p class="text-slate-500">No pending payments.</p>';
+      const done = d.done.map((r) => `<div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex justify-between gap-2"><div class="min-w-0"><p class="font-bold text-slate-900 truncate">${escapeHtml(r.cxName)}</p><p class="text-slate-500 tabular-nums">${escapeHtml(r.cxNumber)} · ${escapeHtml(r.date)}</p></div><div class="text-right shrink-0"><p class="font-extrabold text-emerald-700 tabular-nums">${formatINR(r.amount)}</p><p class="text-[11px] font-bold text-slate-600">${escapeHtml(r.loanStatus || '')}</p></div></div>`).join('') || '<p class="text-slate-500">No collections yet.</p>';
+      box.innerHTML = `<div class="grid grid-cols-2 gap-2"><div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200"><p class="text-[11px] font-bold text-amber-800 uppercase">Pending (${d.pending.length})</p><p class="text-sm font-extrabold tabular-nums">${formatINR(pTotal)}</p></div><div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200"><p class="text-[11px] font-bold text-emerald-800 uppercase">Collected (${d.done.length})</p><p class="text-sm font-extrabold tabular-nums">${formatINR(dTotal)}</p></div></div><p class="font-bold text-slate-700 pt-1">Pending cases</p>${pend}<p class="font-bold text-slate-700 pt-1">Collections</p>${done}`;
     }
 
     function renderAdminView() {
@@ -1232,7 +1240,7 @@
                   class="w-24 h-16 rounded-xl overflow-hidden border border-slate-200 bg-slate-100 shrink-0 hover:ring-2 hover:ring-brand-500 transition"
                   title="Click to enlarge screenshot"
                 >
-                  <img src="${r.screenshotDataUrl || 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='}" alt="Payment screenshot for ${escapeHtml(r.cxNumber)}" class="w-full h-full object-cover" />
+                  <img src="${r.screenshotDataUrl || r.thumb || 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='}" alt="Payment screenshot for ${escapeHtml(r.cxNumber)}" class="w-full h-full object-cover" />
                 </button>
                 <div class="min-w-0">
                   <button
@@ -1252,6 +1260,7 @@
               </span>
             `;
 
+          const savingPill = '<span class="text-xs font-bold text-slate-600 bg-slate-100 border border-slate-200 px-3 py-2 rounded-xl">Saving...</span>';
           const defStatus = r.loanStatus || (Number(r.collectedAmount) >= Number(r.cxLoanAmount) ? 'Closed' : 'Part Payment');
           const actionControl = !isApproved
             ? `
@@ -1299,7 +1308,7 @@
                 </div>
 
                 <div class="lg:col-span-2 flex lg:justify-end items-center">
-                  ${actionControl}
+                  ${r.saving ? savingPill : actionControl}
                 </div>
               </div>
             </div>
@@ -1403,6 +1412,7 @@
     window.addEventListener('DOMContentLoaded', () => {
       loadState();
       setDefaultDate();
+      fillSavedEmp();
       setupDropZone();
       updateRoleLinks();
 
@@ -1410,6 +1420,8 @@
       const initialRole = (params.get('role') || '').toLowerCase() === 'admin' ? 'admin' : 'agent';
       setRoleView(initialRole, false);
       renderAll();
+      if (initialRole === 'agent' && getSavedEmp()) loadMySubs();
+      setInterval(() => { if (state.role === 'admin' && !document.hidden && !state.records.some((r) => r.saving)) refreshRecords(false); }, 60000);
     });
   </script>
 </body>
