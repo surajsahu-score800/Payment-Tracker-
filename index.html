@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kashti 🤝 Sayyam Collections  Loan Payment Tracker — PAYMENT_TRACKER</title>
+  <title>Kashti 🤝 Sayyam Collections Loan Payment Tracker — PAYMENT_TRACKER</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -32,11 +32,9 @@
 </head>
 <body class="bg-slate-50 text-slate-900 min-h-screen antialiased selection:bg-brand-100 selection:text-brand-800">
 
-  <!-- Top Navigation & Role Links Bar -->
   <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-2xs">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-        <!-- Brand & Sheet Info -->
         <div class="flex items-center justify-between gap-3">
           <div class="flex items-center gap-3">
             <div class="w-10 h-10 rounded-xl bg-brand-700 text-white flex items-center justify-center font-extrabold text-lg shadow-xs">
@@ -44,139 +42,82 @@
             </div>
             <div>
               <h1 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900">
-                Kashti 🤝 Sayyam Collections Loan Payment Tracker
+                Kashti 🤝 Sayyam Collections 
               </h1>
               <p class="text-xs text-slate-500">
-                Sheet: <span class="font-semibold text-slate-700">PAYMENT_TRACKER-2026</span>
+                Sheet: <span class="font-semibold text-slate-700">Loan Payment Tracker</span>
               </p>
             </div>
           </div>
         </div>
 
-        <!-- Role Tabs & Utility Buttons -->
         <div class="flex flex-wrap items-center gap-2">
           <button type="button" id="adminLoginBtn" onclick="openAdminLogin()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 hover:bg-slate-800 text-white transition">Admin Login</button>
           <button type="button" id="adminLogoutBtn" onclick="adminLogout()" class="hidden items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 transition">Logout</button>
           <nav id="roleNav" aria-label="Role Views" class="hidden flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200">
-            <button
-              type="button"
-              id="tabAgent"
-              onclick="setRoleView('agent', true)"
-              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition bg-white text-brand-700 shadow-2xs"
-            >
+            <button type="button" id="tabAgent" onclick="setRoleView('agent', true)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition bg-white text-brand-700 shadow-2xs">
               <span>Agent View</span>
               <span class="hidden sm:inline text-[11px] font-medium text-slate-400">?role=agent</span>
             </button>
-
-            <button
-              type="button"
-              id="tabAdmin"
-              onclick="setRoleView('admin', true)"
-              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-600 hover:text-slate-900"
-            >
+            <button type="button" id="tabAdmin" onclick="setRoleView('admin', true)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-600 hover:text-slate-900">
               <span>Admin View</span>
               <span class="hidden sm:inline text-[11px] font-medium text-slate-400">?role=admin</span>
-              <span id="pendingCountBadge" class="ml-0.5 px-2 py-0.5 text-xs font-bold rounded-full bg-amber-100 text-amber-800 tabular-nums">
-                0
-              </span>
+              <span id="pendingCountBadge" class="ml-0.5 px-2 py-0.5 text-xs font-bold rounded-full bg-amber-100 text-amber-800 tabular-nums">0</span>
             </button>
           </nav>
         </div>
       </div>
-
     </div>
   </header>
 
-  <!-- Toast / Feedback Banner -->
   <div id="toastBanner" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4 hidden" role="status" aria-live="polite">
     <div id="toastInner" class="flex items-center justify-between gap-3 px-4 py-3 rounded-xl border text-sm font-medium shadow-xs">
       <p id="toastMessage" class="flex-1"></p>
-      <button
-        type="button"
-        onclick="hideToast()"
-        class="text-xs font-bold px-2.5 py-1 rounded-lg bg-white/80 hover:bg-white border border-black/10 transition shrink-0"
-      >
-        Dismiss
-      </button>
+      <button type="button" onclick="hideToast()" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-white/80 hover:bg-white border border-black/10 transition shrink-0">Dismiss</button>
     </div>
   </div>
 
-  <!-- Main Content -->
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
-
-    <!-- =================================================================== -->
-    <!-- AGENT VIEW (?role=agent)                                             -->
-    <!-- =================================================================== -->
     <section id="view-agent" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-      <!-- Left 7 Columns: Payment Submission Form -->
       <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
         <div class="px-6 py-4 border-b border-slate-100 bg-slate-50/70 flex flex-wrap items-center justify-between gap-2">
           <div>
             <span class="text-[11px] font-bold uppercase tracking-wider text-brand-700">Agent Portal</span>
             <h2 class="text-lg font-bold text-slate-900">Submit Loan Payment</h2>
           </div>
-          <span class="text-xs font-medium text-slate-500">Auto-fetch enabled for CX Number</span>
+          <span class="text-xs font-medium text-slate-500">Auto-fetch &amp; locked fields</span>
         </div>
 
         <form id="agentPaymentForm" onsubmit="handleAgentSubmit(event)" class="p-6 space-y-5" novalidate>
-          <!-- Inline Validation Error -->
           <div id="agentFormError" class="hidden p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-xs sm:text-sm font-semibold text-rose-800"></div>
 
-          <!-- CX Number + Auto-Fetch -->
           <div>
             <label for="cxNumberInput" class="block text-sm font-semibold text-slate-800 mb-1.5">
               CX Number <span class="text-rose-600">*</span>
             </label>
-            <div class="flex flex-col sm:flex-row gap-2.5">
-              <input
-                type="text"
-                id="cxNumberInput"
-                placeholder="Type or select CX Number (e.g., 8320022991)"
-                autocomplete="off"
-                oninput="handleCxNumberChange()"
-                onblur="autoFetchCustomer(false)"
-                class="flex-1 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-900 placeholder-slate-400 focus:border-brand-600 focus:ring-4 focus:ring-brand-600/15 outline-none transition tabular-nums"
-              />
-              <button
-                type="button"
-                onclick="autoFetchCustomer(true)"
-                class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-semibold bg-brand-700 hover:bg-brand-800 text-white transition shrink-0"
-              >
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                </svg>
-                <span>Auto-Fetch</span>
-              </button>
-            </div>
-            <p id="cxFetchHint" class="mt-1.5 text-xs text-slate-500">
-              Enter the CX Number to auto-fill details from the loan sheet.
-            </p>
+            <input
+              type="text"
+              id="cxNumberInput"
+              placeholder="Type CX Number (e.g., 8320022991)"
+              autocomplete="off"
+              oninput="handleCxNumberInput()"
+              class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-900 placeholder-slate-400 focus:border-brand-600 focus:ring-4 focus:ring-brand-600/15 outline-none transition tabular-nums"
+            />
           </div>
 
-          <!-- Auto-Fetched CX Name, Loan ID, CX Loan Amount -->
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
               <label for="cxNameInput" class="block text-sm font-semibold text-slate-800 mb-1.5">
                 CX Name <span class="text-rose-600">*</span>
               </label>
-              <input
-                type="text"
-                id="cxNameInput"
-                placeholder="Customer Name"
-                class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white px-3.5 py-2.5 text-sm font-medium text-slate-900 placeholder-slate-400 focus:border-brand-600 focus:ring-4 focus:ring-brand-600/15 outline-none transition"
-              />
+              <input type="text" id="cxNameInput" readonly aria-readonly="true" placeholder="Auto-fetched" class="w-full rounded-xl border border-slate-200 bg-slate-100 px-3.5 py-2.5 text-sm font-medium text-slate-700 placeholder-slate-400 cursor-not-allowed select-none outline-none" />
             </div>
 
             <div>
               <label for="loanIdInput" class="block text-sm font-semibold text-slate-800 mb-1.5">
                 Loan ID <span class="text-rose-600">*</span>
               </label>
-              <input
-                type="text"
-                id="loanIdInput"
-                placeholder="Loan ID"
-                class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white px-3.5 py-2.5 text-sm font-medium text-slate-900 placeholder-slate-400 focus:border-brand-600 focus:ring-4 focus:ring-brand-600/15 outline-none transition tabular-nums"
-              />
+              <input type="text" id="loanIdInput" readonly aria-readonly="true" placeholder="Auto-fetched" class="w-full rounded-xl border border-slate-200 bg-slate-100 px-3.5 py-2.5 text-sm font-medium text-slate-700 placeholder-slate-400 cursor-not-allowed select-none outline-none tabular-nums" />
             </div>
 
             <div>
@@ -185,19 +126,11 @@
               </label>
               <div class="relative">
                 <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-bold text-slate-500">₹</span>
-                <input
-                  type="number"
-                  id="cxLoanAmountInput"
-                  min="0"
-                  step="any"
-                  placeholder="0"
-                  class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white pl-8 pr-3.5 py-2.5 text-sm font-semibold text-slate-900 placeholder-slate-400 focus:border-brand-600 focus:ring-4 focus:ring-brand-600/15 outline-none transition tabular-nums"
-                />
+                <input type="number" id="cxLoanAmountInput" readonly aria-readonly="true" placeholder="0" class="w-full rounded-xl border border-slate-200 bg-slate-100 pl-8 pr-3.5 py-2.5 text-sm font-semibold text-slate-700 placeholder-slate-400 cursor-not-allowed select-none outline-none tabular-nums" />
               </div>
             </div>
           </div>
 
-          <!-- Collected Amount & EMP ID -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label for="collectedAmountInput" class="block text-sm font-semibold text-slate-800 mb-1.5">
@@ -205,14 +138,7 @@
               </label>
               <div class="relative">
                 <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-bold text-emerald-700">₹</span>
-                <input
-                  type="number"
-                  id="collectedAmountInput"
-                  min="1"
-                  step="any"
-                  placeholder="Enter collected amount"
-                  class="w-full rounded-xl border border-slate-300 bg-white pl-8 pr-3.5 py-2.5 text-sm font-semibold text-slate-900 placeholder-slate-400 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/15 outline-none transition tabular-nums"
-                />
+                <input type="number" id="collectedAmountInput" min="1" step="any" placeholder="Enter collected amount" class="w-full rounded-xl border border-slate-300 bg-white pl-8 pr-3.5 py-2.5 text-sm font-semibold text-slate-900 placeholder-slate-400 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/15 outline-none transition tabular-nums" />
               </div>
             </div>
 
@@ -220,16 +146,10 @@
               <label for="empIdInput" class="block text-sm font-semibold text-slate-800 mb-1.5">
                 EMP ID <span class="text-rose-600">*</span>
               </label>
-              <input
-                type="text"
-                id="empIdInput"
-                placeholder="e.g., EMP-105"
-                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold uppercase text-slate-900 placeholder-slate-400 focus:border-brand-600 focus:ring-4 focus:ring-brand-600/15 outline-none transition"
-              />
+              <input type="text" id="empIdInput" placeholder="e.g., EMP-105" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold uppercase text-slate-900 placeholder-slate-400 focus:border-brand-600 focus:ring-4 focus:ring-brand-600/15 outline-none transition" />
             </div>
           </div>
 
-          <!-- Date & Loan Status -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label for="payDateInput" class="block text-sm font-semibold text-slate-800 mb-1.5">Date <span class="text-rose-600">*</span></label>
@@ -245,81 +165,44 @@
             </div>
           </div>
 
-          <!-- Payment Screenshot Upload & Real Preview -->
           <div>
             <label for="screenshotFileInput" class="block text-sm font-semibold text-slate-800 mb-1.5">
               Payment Screenshot <span class="text-rose-600">*</span>
             </label>
-
-            <label
-              id="screenshotDropzone"
-              for="screenshotFileInput"
-              class="flex flex-col items-center justify-center w-full rounded-xl border-2 border-dashed border-slate-300 hover:border-brand-500 bg-slate-50/60 hover:bg-brand-50/30 p-5 text-center cursor-pointer transition"
-            >
+            <label id="screenshotDropzone" for="screenshotFileInput" class="flex flex-col items-center justify-center w-full rounded-xl border-2 border-dashed border-slate-300 hover:border-brand-500 bg-slate-50/60 hover:bg-brand-50/30 p-5 text-center cursor-pointer transition">
               <svg class="w-8 h-8 text-brand-600 mb-1.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
               </svg>
               <span class="text-xs sm:text-sm font-semibold text-slate-700">Click to upload, drag &amp; drop, or press Ctrl + V to paste screenshot</span>
               <span class="text-xs text-slate-500 mt-0.5">PNG, JPG, JPEG, or WEBP (max 5 MB)</span>
-              <input
-                type="file"
-                id="screenshotFileInput"
-                accept="image/png,image/jpeg,image/jpg,image/webp"
-                onchange="handleScreenshotSelected(event)"
-                class="hidden"
-              />
+              <input type="file" id="screenshotFileInput" accept="image/png,image/jpeg,image/jpg,image/webp" onchange="handleScreenshotSelected(event)" class="hidden" />
             </label>
 
-            <!-- Live Preview Box -->
             <div id="agentScreenshotPreviewCard" class="hidden mt-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
               <div class="flex items-center gap-3 min-w-0">
-                <img
-                  id="agentScreenshotPreviewImg"
-                  src=""
-                  alt="Uploaded payment screenshot preview"
-                  class="w-20 h-14 rounded-lg object-cover border border-slate-300 bg-white shrink-0"
-                />
+                <img id="agentScreenshotPreviewImg" src="" alt="Uploaded payment screenshot preview" class="w-20 h-14 rounded-lg object-cover border border-slate-300 bg-white shrink-0" />
                 <div class="min-w-0">
                   <p id="agentScreenshotName" class="text-xs font-bold text-slate-900 truncate"></p>
                   <p id="agentScreenshotMeta" class="text-[11px] text-emerald-700 font-medium mt-0.5">Preview ready</p>
                 </div>
               </div>
-              <button
-                type="button"
-                onclick="clearAttachedScreenshot()"
-                class="px-3 py-1.5 rounded-lg text-xs font-semibold text-rose-700 hover:bg-rose-50 border border-rose-200 transition shrink-0"
-              >
-                Remove
-              </button>
+              <button type="button" onclick="clearAttachedScreenshot()" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-rose-700 hover:bg-rose-50 border border-rose-200 transition shrink-0">Remove</button>
             </div>
           </div>
 
-          <!-- Submit Actions -->
           <div class="pt-2 flex flex-col sm:flex-row items-center justify-end gap-3">
-            <button
-              type="button"
-              onclick="resetAgentForm(true)"
-              class="w-full sm:w-auto px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition"
-            >
-              Clear Form
-            </button>
-            <button
-              type="submit"
-              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-700 shadow-xs transition"
-            >
+            <button type="button" onclick="resetAgentForm(true)" class="w-full sm:w-auto px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">Clear Form</button>
+            <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-700 shadow-xs transition">
               <span>Submit Payment</span>
             </button>
           </div>
         </form>
       </div>
 
-      <!-- Right 5 Columns: Pre-Loaded Customer Directory & Recent Queue Status -->
       <div class="lg:col-span-5 space-y-6">
-        
         <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 space-y-3">
           <div class="flex items-center justify-between">
             <h3 class="text-sm font-bold text-slate-900">Recent Submissions</h3>
-            
           </div>
           <div class="flex gap-2 mb-3">
             <input id="myEmpInput" type="text" placeholder="Your EMP ID" onkeydown="if(event.key==='Enter'){event.preventDefault();loadMySubs();}" class="flex-1 min-w-0 rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold uppercase text-slate-900 outline-none focus:border-brand-600 focus:ring-4 focus:ring-brand-600/15" />
@@ -330,154 +213,105 @@
       </div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- ADMIN VIEW (?role=admin)                                             -->
-    <!-- =================================================================== -->
     <section id="view-admin" class="hidden space-y-6">
-      <!-- Summary KPIs -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:px-6 shadow-2xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-brand-700">Date Filter</span>
+          <h2 class="text-base font-bold text-slate-900">Date-wise Collection &amp; Approvals</h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <input
+            type="date"
+            id="adminDateInput"
+            onchange="handleAdminDateChange()"
+            class="rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-semibold text-slate-900 focus:border-brand-600 focus:ring-4 focus:ring-brand-600/15 outline-none transition"
+          />
+          <button type="button" onclick="resetAdminDateToToday()" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">Today</button>
+        </div>
+      </div>
+
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs">
           <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Pending / Flagged Review</p>
           <p id="kpiPendingCount" class="mt-1.5 text-2xl font-extrabold text-amber-700 tabular-nums">0</p>
-          <p class="text-xs text-slate-500 mt-1">Awaiting Admin "OK" to save &amp; delete screenshot</p>
+          <p class="text-xs text-slate-500 mt-1">Awaiting Admin "OK" or "Reject"</p>
         </div>
-
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs">
           <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Approved &amp; Saved</p>
           <p id="kpiVerifiedCount" class="mt-1.5 text-2xl font-extrabold text-emerald-700 tabular-nums">0</p>
-          <p class="text-xs text-slate-500 mt-1">Confirmed for Google Sheet &amp; screenshot removed</p>
+          <p class="text-xs text-slate-500 mt-1">Approved on selected date</p>
         </div>
-
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs">
           <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Total Collected (₹)</p>
           <p id="kpiCollectedTotal" class="mt-1.5 text-2xl font-extrabold text-slate-900 tabular-nums">₹0</p>
-          <p class="text-xs text-slate-500 mt-1">Across submitted loan payments</p>
+          <p class="text-xs text-slate-500 mt-1">Approved collection on selected date</p>
         </div>
       </div>
 
-      <!-- Admin Queue Card -->
       <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
         <div class="px-6 py-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
             <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Admin Approval Console</span>
             <h2 class="text-lg font-bold text-slate-900">Submitted Payments &amp; Screenshot Review</h2>
             <p class="text-xs text-slate-500">
-              Clicking <strong class="text-slate-800">OK</strong> approves/saves the payment to Google Sheet and permanently deletes the payment screenshot.
+              <strong class="text-slate-800">OK</strong> saves to Google Sheet &amp; deletes screenshot; <strong class="text-slate-800">Reject</strong> marks Rejected in Submissions only.
             </p>
           </div>
-
           <div class="flex flex-wrap items-center gap-1.5">
-            <button
-              type="button"
-              data-admin-filter="all"
-              onclick="setAdminFilter('all')"
-              class="admin-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white transition"
-            >
-              All
-            </button>
-            <button
-              type="button"
-              data-admin-filter="pending"
-              onclick="setAdminFilter('pending')"
-              class="admin-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition"
-            >
-              Needs OK
-            </button>
-            <button
-              type="button"
-              data-admin-filter="verified"
-              onclick="setAdminFilter('verified')"
-              class="admin-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition"
-            >
-              Approved
-            </button>
+            <button type="button" data-admin-filter="all" onclick="setAdminFilter('all')" class="admin-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">All</button>
+            <button type="button" data-admin-filter="pending" onclick="setAdminFilter('pending')" class="admin-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white transition">Needs OK</button>
+            <button type="button" data-admin-filter="verified" onclick="setAdminFilter('verified')" class="admin-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">Approved</button>
           </div>
         </div>
-
-        <div id="adminQueueList" class="divide-y divide-slate-100">
-          <!-- Rendered by JS -->
-        </div>
+        <div id="adminQueueList" class="divide-y divide-slate-100"></div>
       </div>
     </section>
   </main>
 
-  <!-- ===================================================================== -->
-  <!-- DUPLICATE WARNING POPUP MODAL                                         -->
-  <!-- ===================================================================== -->
-  <div
-    id="duplicatePopupModal"
-    onclick="closeDuplicateModal(event)"
-    class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-2xs items-center justify-center p-4"
-  >
+  <div id="justWaitModal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-2xs items-center justify-center p-4" role="dialog" aria-modal="true" aria-live="polite">
+    <div class="bg-white rounded-2xl max-w-xs w-full border border-slate-200 shadow-2xl p-6 text-center space-y-3">
+      <div class="mx-auto w-9 h-9 rounded-full border-4 border-brand-200 border-t-brand-700 animate-spin"></div>
+      <p id="justWaitText" class="text-base font-bold text-slate-900">Just wait...</p>
+    </div>
+  </div>
+
+  <div id="duplicatePopupModal" onclick="closeDuplicateModal(event)" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-2xs items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full border border-rose-200 shadow-2xl overflow-hidden" onclick="event.stopPropagation()">
       <div class="px-5 py-4 bg-rose-50 border-b border-rose-200 flex items-center justify-between gap-3">
         <div class="flex items-center gap-2.5">
           <span class="w-8 h-8 rounded-xl bg-rose-600 text-white font-extrabold flex items-center justify-center text-sm">!</span>
-          <h3 class="text-base font-bold text-rose-950">Duplicate Payment Alert</h3>
+          <h3 class="text-base font-bold text-rose-950">Duplicate Payment Check</h3>
         </div>
-        <button
-          type="button"
-          onclick="closeDuplicateModal()"
-          class="p-1.5 rounded-lg text-rose-800 hover:bg-rose-100 transition"
-          aria-label="Close duplicate popup"
-        >
+        <button type="button" onclick="closeDuplicateModal()" class="p-1.5 rounded-lg text-rose-800 hover:bg-rose-100 transition" aria-label="Close duplicate popup">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
       </div>
-
       <div class="p-5 space-y-3">
         <p class="text-sm font-bold text-rose-700">
-          Duplicate payment detected! Please check with your Admin.
+          This customer has already made a payment. Have you collected any partial amount? Please check with your admin and confirm.
         </p>
-        <div id="duplicatePopupSummary" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 space-y-1">
-          <!-- Populated by JS -->
-        </div>
+        <div id="duplicatePopupSummary" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 space-y-1"></div>
         <p class="text-xs text-slate-500">
-          You can cancel this entry or hold &amp; flag it in the Admin review queue (<code class="text-[11px]">?role=admin</code>) for Admin verification.
+          Cancel to check with your admin, or send as duplicate so your admin can verify and load it.
         </p>
       </div>
-
       <div class="px-5 py-3.5 border-t border-slate-100 bg-slate-50/60 flex flex-wrap items-center justify-end gap-2.5">
-        <button
-          type="button"
-          onclick="closeDuplicateModal()"
-          class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-700 bg-white hover:bg-slate-100 border border-slate-300 transition"
-        >
-          Cancel
-        </button>
-        <button
-          type="button"
-          onclick="holdDuplicateForAdminReview()"
-          class="px-4 py-2 rounded-xl text-xs font-bold text-white bg-amber-600 hover:bg-amber-700 transition"
-        >
-          Hold &amp; Flag for Admin Review
-        </button>
+        <button type="button" onclick="closeDuplicateModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-700 bg-white hover:bg-slate-100 border border-slate-300 transition">Cancel</button>
+        <button type="button" onclick="holdDuplicateForAdminReview()" class="px-4 py-2 rounded-xl text-xs font-bold text-white bg-amber-600 hover:bg-amber-700 transition">Send as Duplicate for Admin Verify</button>
       </div>
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- SCREENSHOT ZOOM MODAL                                                 -->
-  <!-- ===================================================================== -->
-  <div
-    id="screenshotZoomModal"
-    onclick="closeScreenshotModal(event)"
-    class="fixed inset-0 z-50 hidden bg-slate-900/75 backdrop-blur-2xs items-center justify-center p-4"
-  >
+  <div id="screenshotZoomModal" onclick="closeScreenshotModal(event)" class="fixed inset-0 z-50 hidden bg-slate-900/75 backdrop-blur-2xs items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl border border-slate-200" onclick="event.stopPropagation()">
       <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between gap-3">
         <div>
           <h3 id="zoomModalTitle" class="text-sm font-bold text-slate-900">Payment Screenshot</h3>
           <p id="zoomModalSubtitle" class="text-xs text-slate-500"></p>
         </div>
-        <button
-          type="button"
-          onclick="closeScreenshotModal()"
-          class="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition"
-          aria-label="Close screenshot preview"
-        >
+        <button type="button" onclick="closeScreenshotModal()" class="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition" aria-label="Close screenshot preview">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
@@ -487,35 +321,24 @@
         <img id="zoomModalImg" src="" alt="Enlarged payment screenshot" class="max-h-[62vh] w-auto rounded-xl shadow-xs bg-white" />
       </div>
       <div class="px-5 py-3.5 border-t border-slate-100 bg-white flex items-center justify-end gap-2.5">
-        <button
-          type="button"
-          onclick="closeScreenshotModal()"
-          class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition"
-        >
-          Close
-        </button>
-        <button
-          type="button"
-          id="zoomModalOkBtn"
-          class="px-4 py-2 rounded-xl text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 transition"
-        >
-          OK (Save &amp; Delete Screenshot)
-        </button>
+        <button type="button" onclick="closeScreenshotModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">Close</button>
+        <button type="button" id="zoomModalRejectBtn" class="px-4 py-2 rounded-xl text-xs font-bold text-white bg-rose-600 hover:bg-rose-700 transition">Reject</button>
+        <button type="button" id="zoomModalOkBtn" class="px-4 py-2 rounded-xl text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 transition">OK (Save &amp; Delete Screenshot)</button>
       </div>
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- GOOGLE SHEETS SETUP DRAWER                                            -->
-  
-
   <div id="adminLoginModal" class="hidden fixed inset-0 z-50 items-center justify-center bg-slate-900/60 p-4" onclick="if(event.target.id==='adminLoginModal')closeAdminLogin()">
     <form onsubmit="submitAdminLogin(event)" class="bg-white rounded-2xl shadow-xl w-full max-w-sm p-6 space-y-4">
       <h2 class="text-lg font-bold text-slate-900">Admin Login</h2>
-      <div><label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Username</label>
-        <input id="adminUserInput" type="text" autocomplete="username" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-brand-600 focus:ring-4 focus:ring-brand-600/15" /></div>
-      <div><label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Password</label>
-        <input id="adminPassInput" type="password" autocomplete="current-password" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-brand-600 focus:ring-4 focus:ring-brand-600/15" /></div>
+      <div>
+        <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Username</label>
+        <input id="adminUserInput" type="text" autocomplete="username" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-brand-600 focus:ring-4 focus:ring-brand-600/15" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Password</label>
+        <input id="adminPassInput" type="password" autocomplete="current-password" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-brand-600 focus:ring-4 focus:ring-brand-600/15" />
+      </div>
       <p id="adminLoginError" class="hidden text-xs font-semibold text-rose-700"></p>
       <div class="flex gap-2">
         <button type="submit" id="adminLoginSubmit" class="flex-1 px-4 py-2.5 rounded-xl text-sm font-bold text-white bg-brand-700 hover:bg-brand-800 transition">Login</button>
@@ -523,60 +346,53 @@
       </div>
     </form>
   </div>
-  <script>
-    // =======================================================================
-    // 1. CONSTANTS & SAMPLE DATA (PAYMENT_TRACKER-2026)
-    // =======================================================================
-    const RECORDS_STORAGE_KEY = 'payment_tracker_2026_records_v2';
-    const WEB_APP_URL_KEY = 'payment_tracker_2026_webapp_url_v2';
-    const DEFAULT_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwWl9CumGnnDqfBAgL807bq5YdOmekd946vin_OtXUIglc0mf12siBNxPP9Qs7ZmpYc/exec'; // <-- paste your Apps Script /exec URL here for production
-    const PIN_KEY = 'payment_tracker_admin_pin';
-    const MAX_FILE_BYTES = 5 * 1024 * 1024; // 5 MB
 
+  <script>
+    const DEFAULT_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwWl9CumGnnDqfBAgL807bq5YdOmekd946vin_OtXUIglc0mf12siBNxPP9Qs7ZmpYc/exec';
+    const PIN_KEY = 'payment_tracker_admin_pin';
+    const EMP_KEY = 'payment_tracker_agent_emp';
+    const MAX_FILE_BYTES = 5 * 1024 * 1024;
     const SAMPLE_CUSTOMERS = [];
 
-    function buildSampleScreenshot(cxNumber, cxName, collectedAmount, refCode) {
-      const svg = `
-        <svg xmlns="http://www.w3.org/2000/svg" width="540" height="320" viewBox="0 0 540 320">
-          <rect width="540" height="320" rx="16" fill="#f8fafc"/>
-          <rect x="18" y="18" width="504" height="284" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
-          <rect x="18" y="18" width="504" height="56" rx="12" fill="#1d4ed8"/>
-          <text x="38" y="53" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700">PAYMENT SCREENSHOT PROOF</text>
-          <text x="38" y="110" fill="#64748b" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600">COLLECTED AMOUNT</text>
-          <text x="38" y="146" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="800">₹${Number(collectedAmount).toLocaleString('en-IN')}</text>
-          <text x="330" y="128" fill="#15803d" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700">● ATTACHED FOR REVIEW</text>
-          <line x1="38" y1="168" x2="502" y2="168" stroke="#e2e8f0" stroke-width="1.5"/>
-          <text x="38" y="198" fill="#475569" font-family="Inter, Arial, sans-serif" font-size="13">Customer: <tspan font-weight="700" fill="#0f172a">${escapeXml(cxName)} (${escapeXml(cxNumber)})</tspan></text>
-          <text x="38" y="226" fill="#475569" font-family="Inter, Arial, sans-serif" font-size="13">Txn Ref: <tspan font-weight="700" fill="#0f172a">${escapeXml(refCode)}</tspan></text>
-          <text x="38" y="254" fill="#475569" font-family="Inter, Arial, sans-serif" font-size="13">Admin Action: <tspan font-weight="700" fill="#0f172a">Click OK to Save &amp; Delete Screenshot</tspan></text>
-        </svg>
-      `.trim();
-      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-    }
-
-        // =======================================================================
-    // 2. STATE & PERSISTENCE
-    // =======================================================================
     const state = {
-      role: 'agent', // 'agent' | 'admin'
+      role: 'agent',
       records: [],
-      attachedFile: null, // { dataUrl, name, sizeBytes }
+      attachedFile: null,
       pendingDuplicateItem: null,
-      adminFilter: 'all', // 'all' | 'pending' | 'verified'
+      adminFilter: 'needs_ok',
+      adminDate: '',
       webAppUrl: DEFAULT_WEB_APP_URL,
-      loading: false,
+      my: null,
     };
 
-    function loadState() {
-      try {
-        
-      } catch (e) {}
-      state.records = [];
+    let cxFetchTimer = null;
+    let waitPopupTimer = null;
+    let cxFetchSeq = 0;
+    const cxCache = new Map();
+
+    function todayYmd() {
+      const d = new Date(), p = (n) => String(n).padStart(2, '0');
+      return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
     }
-    function persistRecords() {}
+
+    function showJustWaitPopup(text = '🏃‍➡️ Just wait...') {
+      const m = document.getElementById('justWaitModal');
+      document.getElementById('justWaitText').textContent = text;
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+    function hideJustWaitPopup() {
+      clearTimeout(waitPopupTimer);
+      waitPopupTimer = null;
+      const m = document.getElementById('justWaitModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
     function getAuth() {
       try { return JSON.parse(sessionStorage.getItem(PIN_KEY) || 'null') || { user: '', pass: '' }; } catch (e) { return { user: '', pass: '' }; }
     }
+
     async function api(params, body) {
       if (!state.webAppUrl) throw new Error('Backend URL not set.');
       const url = state.webAppUrl;
@@ -585,17 +401,20 @@
         : await fetch(url + (url.includes('?') ? '&' : '?') + new URLSearchParams(params));
       return res.json();
     }
+
     function openAdminLogin() {
       const m = document.getElementById('adminLoginModal');
       document.getElementById('adminLoginError').classList.add('hidden');
       m.classList.remove('hidden'); m.classList.add('flex');
       document.getElementById('adminUserInput').focus();
     }
+
     function closeAdminLogin() {
       const m = document.getElementById('adminLoginModal');
       m.classList.add('hidden'); m.classList.remove('flex');
       document.getElementById('adminPassInput').value = '';
     }
+
     async function submitAdminLogin(e) {
       e.preventDefault();
       const user = document.getElementById('adminUserInput').value.trim();
@@ -613,24 +432,34 @@
       } catch (x) { err.textContent = 'Cannot reach server: ' + x.message; err.classList.remove('hidden'); }
       btn.disabled = false;
     }
+
     function adminLogout() {
       try { sessionStorage.removeItem(PIN_KEY); } catch (e) {}
       state.records = []; setRoleView('agent', true); renderAll();
     }
+
     async function refreshRecords(reveal) {
       const auth = getAuth();
       if (!state.webAppUrl || !auth.user) { setRoleView('agent', true); if (state.webAppUrl) openAdminLogin(); return; }
       try {
         const d = await api({ action: 'list', ...auth });
         if (!d.ok) { adminLogout(); openAdminLogin(); return; }
-        const old = {}, sv = {}; state.records.forEach((r) => { if (r.screenshotDataUrl) old[r.id] = r.screenshotDataUrl; if (r.saving) sv[r.id] = true; });
-        state.records = d.records.map((r) => ({ ...r, saving: !!sv[r.id], screenshotDataUrl: old[r.id] || null, screenshotDeleted: r.status === 'approved',
-          sheetSavedLabel: r.status === 'approved' ? 'Saved in Google Sheet' : 'Pending Admin OK' }));
+        const old = {}, sv = {};
+        state.records.forEach((r) => { if (r.screenshotDataUrl) old[r.id] = r.screenshotDataUrl; if (r.saving) sv[r.id] = true; });
+        state.records = d.records.map((r) => ({
+          ...r,
+          payDate: r.payDate || todayYmd(),
+          saving: !!sv[r.id],
+          screenshotDataUrl: old[r.id] || null,
+          screenshotDeleted: r.status === 'approved' || r.status === 'rejected',
+          sheetSavedLabel: r.status === 'approved'
+            ? 'Saved in Google Sheet'
+            : (r.status === 'rejected' ? 'Rejected · Saved in Submissions Only' : 'Pending Admin OK / Reject')
+        }));
         renderAll();
         if (reveal) document.getElementById('view-admin').classList.remove('hidden');
       } catch (err) { showToast('warning', 'Could not load from Google Sheet: ' + err.message); }
     }
-    function resetSampleData() {}
 
     function compressImage(dataUrl, max = 1100, q = 0.65) {
       return new Promise((resolve) => {
@@ -646,29 +475,6 @@
       });
     }
 
-    // =======================================================================
-    // 3. ROLE ROUTING (?role=agent & ?role=admin) & LINKS
-    // =======================================================================
-    function getRoleUrl(role) {
-      const target = role === 'admin' ? 'admin' : 'agent';
-      return `${window.location.origin}${window.location.pathname}?role=${target}`;
-    }
-
-    function updateRoleLinks() {
-      const agentHref = getRoleUrl('agent');
-      const adminHref = getRoleUrl('admin');
-      const agentEl = document.getElementById('agentRoleLink');
-      const adminEl = document.getElementById('adminRoleLink');
-      if (agentEl) {
-        agentEl.href = agentHref;
-        agentEl.textContent = agentHref;
-      }
-      if (adminEl) {
-        adminEl.href = adminHref;
-        adminEl.textContent = adminHref;
-      }
-    }
-
     function setRoleView(role, syncQueryString = true) {
       const normalized = role === 'admin' ? 'admin' : 'agent';
       state.role = normalized;
@@ -678,9 +484,7 @@
           const url = new URL(window.location.href);
           url.searchParams.set('role', normalized);
           window.history.replaceState({}, '', url.toString());
-        } catch (err) {
-          console.warn('Could not update query parameter:', err);
-        }
+        } catch (err) {}
       }
 
       const isAdm = normalized === 'admin';
@@ -688,94 +492,110 @@
       const lo = document.getElementById('adminLogoutBtn');
       lo.classList.toggle('hidden', !isAdm); lo.classList.toggle('inline-flex', isAdm);
 
-      const agentSection = document.getElementById('view-admin') && document.getElementById('view-agent');
+      const agentSection = document.getElementById('view-agent');
       const adminSection = document.getElementById('view-admin');
       const tabAgent = document.getElementById('tabAgent');
       const tabAdmin = document.getElementById('tabAdmin');
 
       if (normalized === 'admin') {
         agentSection.classList.add('hidden');
-        adminSection.classList.add('hidden'); // stays locked until the PIN is verified
-
+        adminSection.classList.add('hidden');
         tabAdmin.className = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition bg-white text-emerald-800 shadow-2xs';
         tabAgent.className = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-600 hover:text-slate-900';
         refreshRecords(true);
       } else {
         adminSection.classList.add('hidden');
         agentSection.classList.remove('hidden');
-
         tabAgent.className = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition bg-white text-brand-700 shadow-2xs';
         tabAdmin.className = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-600 hover:text-slate-900';
       }
     }
 
-    function copyRoleUrl(role) {
-      const url = getRoleUrl(role);
-      copyToClipboard(url, `${role === 'admin' ? 'Admin' : 'Agent'} link copied: ${url}`);
+    function clearFetchedCustomerFields() {
+      document.getElementById('cxNameInput').value = '';
+      document.getElementById('loanIdInput').value = '';
+      document.getElementById('cxLoanAmountInput').value = '';
     }
 
-    // =======================================================================
-    // 4. AGENT VIEW: AUTO-FETCH, SCREENSHOT UPLOAD & DUPLICATE CHECK
-    // =======================================================================
-    function handleCxNumberChange() {
-      const cxVal = document.getElementById('cxNumberInput').value.trim();
-      const found = SAMPLE_CUSTOMERS.find((c) => c.cxNumber === cxVal);
-      if (found) {
-        fillCustomerInputs(found, false);
-        document.getElementById('cxFetchHint').innerHTML =
-          `<span class="text-emerald-700 font-semibold">✓ Auto-fetched ${escapeHtml(found.cxName)} (Loan ID: ${escapeHtml(found.loanId)}, Loan Amt: ${formatINR(found.cxLoanAmount)})</span>`;
-      }
-    }
+    function handleCxNumberInput() {
+      const cxNumber = document.getElementById('cxNumberInput').value.trim();
 
-    async function autoFetchCustomer(notifyIfMissing) {
-      const inputEl = document.getElementById('cxNumberInput');
-      const cxNumber = inputEl.value.trim();
-      inputEl.value = cxNumber;
+      clearTimeout(cxFetchTimer);
+      hideJustWaitPopup();
+      cxFetchSeq += 1;
+      const seq = cxFetchSeq;
 
-      const hintEl = document.getElementById('cxFetchHint');
       if (!cxNumber) {
-        hintEl.innerHTML = 'Enter the CX Number to auto-fill details from the loan sheet.';
+        clearFetchedCustomerFields();
         return;
       }
 
-      const localMatch = SAMPLE_CUSTOMERS.find((c) => c.cxNumber === cxNumber);
+      if (cxCache.has(cxNumber)) {
+        const cached = cxCache.get(cxNumber);
+        if (cached) fillCustomerInputs(cached, true);
+        else clearFetchedCustomerFields();
+        return;
+      }
+
+      cxFetchTimer = setTimeout(() => {
+        autoFetchCustomer(cxNumber, seq);
+      }, 200);
+    }
+
+    async function autoFetchCustomer(cxNumber, seq) {
+      const currentVal = document.getElementById('cxNumberInput').value.trim();
+      if (!cxNumber || currentVal !== cxNumber) {
+        if (!currentVal) clearFetchedCustomerFields();
+        hideJustWaitPopup();
+        return;
+      }
+
+      const localMatch = SAMPLE_CUSTOMERS.find((c) => String(c.cxNumber).trim() === cxNumber);
       if (localMatch) {
+        if (seq !== cxFetchSeq) return;
+        cxCache.set(cxNumber, localMatch);
         fillCustomerInputs(localMatch, true);
-        hintEl.innerHTML = `<span class="text-emerald-700 font-semibold">✓ Auto-fetched ${escapeHtml(localMatch.cxName)} (Loan ID: ${escapeHtml(localMatch.loanId)}, Loan Amt: ${formatINR(localMatch.cxLoanAmount)})</span>`;
         return;
       }
 
       if (state.webAppUrl) {
-        hintEl.innerHTML = `<span class="text-brand-700 font-medium">Looking up CX ${escapeHtml(cxNumber)} in Google Sheet...</span>`;
+        waitPopupTimer = setTimeout(() => {
+          if (seq === cxFetchSeq && document.getElementById('cxNumberInput').value.trim() === cxNumber) {
+            showJustWaitPopup('🏃‍➡️ Just wait...');
+          }
+        }, 350);
+
         try {
           const sep = state.webAppUrl.includes('?') ? '&' : '?';
           const res = await fetch(`${state.webAppUrl}${sep}action=customer&cxNumber=${encodeURIComponent(cxNumber)}`);
+          hideJustWaitPopup();
+          if (seq !== cxFetchSeq || document.getElementById('cxNumberInput').value.trim() !== cxNumber) return;
+
           if (res.ok) {
             const data = await res.json();
             if (data && data.found) {
-              fillCustomerInputs(
-                {
-                  cxNumber: data.cxNumber || cxNumber,
-                  loanId: data.loanId || '',
-                  cxName: data.cxName || '',
-                  cxLoanAmount: Number(data.cxLoanAmount) || 0,
-                  empId: data.empId || '',
-                },
-                true
-              );
-              hintEl.innerHTML = `<span class="text-emerald-700 font-semibold">✓ Fetched from Google Sheet: ${escapeHtml(data.cxName)} (${formatINR(data.cxLoanAmount)})</span>`;
+              const customer = {
+                cxNumber: String(data.cxNumber || cxNumber).trim(),
+                loanId: String(data.loanId || '').trim(),
+                cxName: String(data.cxName || '').trim(),
+                cxLoanAmount: Number(data.cxLoanAmount) || 0,
+                empId: String(data.empId || '').trim(),
+              };
+              cxCache.set(cxNumber, customer);
+              fillCustomerInputs(customer, true);
               return;
             }
           }
         } catch (err) {
+          hideJustWaitPopup();
           console.warn('Google Sheet lookup error:', err);
         }
       }
 
-      hintEl.innerHTML = `<span class="text-amber-700 font-medium">Custom CX Number "${escapeHtml(cxNumber)}" — fill CX Name, Loan ID &amp; CX Loan Amount manually.</span>`;
-      if (notifyIfMissing) {
-        showToast('info', `CX Number "${cxNumber}" is not in sample records. Enter CX Name, Loan ID & Loan Amount manually.`);
-      }
+      hideJustWaitPopup();
+      if (seq !== cxFetchSeq) return;
+      cxCache.set(cxNumber, null);
+      clearFetchedCustomerFields();
     }
 
     function fillCustomerInputs(customer, highlight) {
@@ -791,18 +611,12 @@
 
       if (highlight) {
         [nameEl, loanIdEl, loanAmtEl].forEach((el) => {
-          el.classList.add('border-emerald-500', 'bg-emerald-50/60');
+          el.classList.add('border-emerald-500', 'bg-emerald-50/70');
           setTimeout(() => {
-            el.classList.remove('border-emerald-500', 'bg-emerald-50/60');
-          }, 800);
+            el.classList.remove('border-emerald-500', 'bg-emerald-50/70');
+          }, 700);
         });
       }
-    }
-
-    function pickCustomerFromList(cxNumber) {
-      document.getElementById('cxNumberInput').value = cxNumber;
-      autoFetchCustomer(false);
-      document.getElementById('collectedAmountInput').focus();
     }
 
     function setupDropZone() {
@@ -825,17 +639,13 @@
 
       dropzone.addEventListener('drop', (e) => {
         const files = e.dataTransfer && e.dataTransfer.files;
-        if (files && files.length > 0) {
-          processScreenshotFile(files[0]);
-        }
+        if (files && files.length > 0) processScreenshotFile(files[0]);
       });
     }
 
     function handleScreenshotSelected(event) {
       const file = event.target.files && event.target.files[0];
-      if (file) {
-        processScreenshotFile(file);
-      }
+      if (file) processScreenshotFile(file);
     }
 
     function processScreenshotFile(file) {
@@ -851,20 +661,14 @@
       const reader = new FileReader();
       reader.onload = (e) => {
         const dataUrl = e.target.result;
-        state.attachedFile = {
-          dataUrl,
-          name: file.name,
-          sizeBytes: file.size,
-        };
+        state.attachedFile = { dataUrl, name: file.name, sizeBytes: file.size };
         document.getElementById('agentFormError').classList.add('hidden');
         document.getElementById('agentScreenshotPreviewImg').src = dataUrl;
         document.getElementById('agentScreenshotName').textContent = file.name;
         document.getElementById('agentScreenshotMeta').textContent = `${(file.size / 1024).toFixed(1)} KB · Preview generated`;
         document.getElementById('agentScreenshotPreviewCard').classList.remove('hidden');
       };
-      reader.onerror = () => {
-        showAgentError('Could not read the selected image file.');
-      };
+      reader.onerror = () => showAgentError('Could not read the selected image file.');
       reader.readAsDataURL(file);
     }
 
@@ -881,14 +685,6 @@
       errBox.textContent = msg;
       errBox.classList.remove('hidden');
       errBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
-
-    function findDuplicateCxAndAmount(cxNumber, collectedAmount) {
-      return state.records.find(
-        (rec) =>
-          String(rec.cxNumber).trim() === String(cxNumber).trim() &&
-          Number(rec.collectedAmount) === Number(collectedAmount)
-      );
     }
 
     async function handleAgentSubmit(event) {
@@ -908,10 +704,8 @@
       const collectedAmount = Number(collectedAmountRaw);
 
       if (!cxNumber) return showAgentError('Please enter CX Number.');
-      if (!cxName) return showAgentError('Please enter or auto-fetch CX Name.');
-      if (!loanId) return showAgentError('Please enter or auto-fetch Loan ID.');
-      if (cxLoanAmountRaw === '' || Number.isNaN(cxLoanAmount) || cxLoanAmount < 0) {
-        return showAgentError('Please enter a valid CX Loan Amount (₹).');
+      if (!cxName || !loanId || cxLoanAmountRaw === '' || Number.isNaN(cxLoanAmount)) {
+        return showAgentError('CX Name, Loan ID, and CX Loan Amount must be auto-fetched before submitting. Check with your admin.');
       }
       if (!collectedAmountRaw || Number.isNaN(collectedAmount) || collectedAmount <= 0) {
         return showAgentError('Please enter a Collected Amount greater than ₹0.');
@@ -949,24 +743,39 @@
         const { screenshotDataUrl, ...rest } = draft;
         const d = await api(null, { action: 'submit', confirmDuplicate, ...rest, screenshot: shot, thumb });
         if (d.duplicate) {
-          state.pendingDuplicateItem = { submissionDraft: draft, existingDuplicate: { id: 'earlier entry', submittedAt: 'earlier' } };
-          openDuplicatePopup(draft, state.pendingDuplicateItem.existingDuplicate);
+          const msg = 'This customer has already made a payment. Have you collected any partial amount? Please check with your admin and confirm.';
+          state.pendingDuplicateItem = { submissionDraft: draft, msg };
+          openDuplicatePopup(draft, msg);
         } else if (d.ok) {
-          state.records.unshift({ ...draft, id: d.id, submittedAt: d.submittedAt, status: d.isDuplicate ? 'duplicate_flagged' : 'pending', isDuplicate: d.isDuplicate, screenshotDataUrl: null, sheetSavedLabel: 'Sent to Admin' });
-          saveEmp(draft.empId); resetAgentForm(true); renderAll(); loadMySubs();
-          showToast(d.isDuplicate ? 'warning' : 'success', d.isDuplicate ? 'Duplicate payment detected! Held for Admin review: ' + d.id : 'Payment ' + d.id + ' submitted for Admin review.');
+          state.records.unshift({
+            ...draft, id: d.id, submittedAt: d.submittedAt,
+            payDate: d.payDate || draft.payDate,
+            status: d.isDuplicate ? 'duplicate_flagged' : 'pending',
+            isDuplicate: d.isDuplicate, screenshotDataUrl: null,
+            sheetSavedLabel: d.isDuplicate ? 'Duplicate · Sent to Admin' : 'Sent to Admin',
+          });
+          saveEmp(draft.empId);
+          resetAgentForm(true);
+          renderAll();
+          loadMySubs();
+          showToast(
+            d.isDuplicate ? 'warning' : 'success',
+            d.isDuplicate ? 'Duplicate flagged! Admin will verify ' + d.id + '.' : 'Payment ' + d.id + ' submitted for Admin review.'
+          );
         } else {
           showAgentError('Could not submit (' + (d.error || 'server error') + ').');
         }
-      } catch (err) { showAgentError('Submit failed: ' + err.message); }
+      } catch (err) {
+        showAgentError('Submit failed: ' + err.message);
+      }
       if (btn) { btn.disabled = false; btn.style.opacity = ''; }
     }
 
-    function openDuplicatePopup(draft, existingRecord) {
+    function openDuplicatePopup(draft, customMessage) {
       document.getElementById('duplicatePopupSummary').innerHTML = `
         <p><strong>CX Number:</strong> ${escapeHtml(draft.cxNumber)} (${escapeHtml(draft.cxName)})</p>
         <p><strong>Collected Amount:</strong> ${formatINR(draft.collectedAmount)} · <strong>EMP ID:</strong> ${escapeHtml(draft.empId)}</p>
-        <p class="text-rose-800 font-medium pt-0.5">Matches existing entry ${escapeHtml(existingRecord.id)} submitted at ${escapeHtml(existingRecord.submittedAt)}.</p>
+        <p class="text-rose-800 font-semibold pt-0.5">${escapeHtml(customMessage)}</p>
       `;
       const modal = document.getElementById('duplicatePopupModal');
       modal.classList.remove('hidden');
@@ -985,45 +794,12 @@
       if (!state.pendingDuplicateItem) return;
       const { submissionDraft } = state.pendingDuplicateItem;
       state.pendingDuplicateItem = null;
-
       const modal = document.getElementById('duplicatePopupModal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
-
       sendSubmission(submissionDraft, true);
     }
 
-    function saveSubmissionToQueue(draft, isDuplicate) {
-      const record = {
-        id: 'PMT-2026-' + Math.floor(1000 + Math.random() * 9000),
-        cxNumber: draft.cxNumber,
-        cxName: draft.cxName,
-        loanId: draft.loanId,
-        cxLoanAmount: draft.cxLoanAmount,
-        collectedAmount: draft.collectedAmount,
-        empId: draft.empId,
-        submittedAt: formatNow(),
-        status: isDuplicate ? 'duplicate_flagged' : 'pending',
-        isDuplicate,
-        screenshotDataUrl: draft.screenshotDataUrl,
-        screenshotName: draft.screenshotName,
-        screenshotDeleted: false,
-        sheetSavedLabel: isDuplicate ? 'Duplicate Flagged · Pending Admin OK' : 'Pending Admin OK',
-      };
-
-      state.records.unshift(record);
-      persistRecords();
-      resetAgentForm(true);
-      renderAll();
-
-      if (isDuplicate) {
-        showToast('warning', `Duplicate payment detected! Please check with your Admin. (${record.id} held in Admin review queue.)`);
-      } else {
-        showToast('success', `Payment ${record.id} submitted for ${record.cxName} (${formatINR(record.collectedAmount)}). Sent to Admin View.`);
-      }
-    }
-
-    const EMP_KEY = 'payment_tracker_agent_emp';
     function getSavedEmp() { try { return localStorage.getItem(EMP_KEY) || ''; } catch (e) { return ''; } }
     function saveEmp(v) { try { localStorage.setItem(EMP_KEY, v); } catch (e) {} }
     function fillSavedEmp() {
@@ -1032,39 +808,66 @@
     }
 
     function setDefaultDate() {
-      const d = new Date(), p = (n) => String(n).padStart(2, '0');
-      document.getElementById('payDateInput').value = d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
-    }
-
-    function resetAgentForm(clearImage) {
-      document.getElementById('agentPaymentForm').reset();
-      setDefaultDate();
-      fillSavedEmp();
-      document.getElementById('agentFormError').classList.add('hidden');
-      document.getElementById('cxFetchHint').innerHTML =
-        'Enter the CX Number to auto-fill details from the loan sheet.';
-      if (clearImage) {
-        clearAttachedScreenshot();
+      const ymd = todayYmd();
+      document.getElementById('payDateInput').value = ymd;
+      if (!state.adminDate) {
+        state.adminDate = ymd;
+        const admDateEl = document.getElementById('adminDateInput');
+        if (admDateEl) admDateEl.value = ymd;
       }
     }
 
-    // =======================================================================
-    // 5. ADMIN VIEW: OK APPROVAL, SHEET SYNC & SCREENSHOT DELETION
-    // =======================================================================
-    function setAdminFilter(filter) {
-      state.adminFilter = filter;
+    function handleAdminDateChange() {
+      const el = document.getElementById('adminDateInput');
+      state.adminDate = (el && el.value) || '';
+      state.adminFilter = 'needs_ok';
+      syncAdminFilterButtons();
+      renderAdminView();
+    }
+
+    function resetAdminDateToToday() {
+      const ymd = todayYmd();
+      state.adminDate = ymd;
+      const el = document.getElementById('adminDateInput');
+      if (el) el.value = ymd;
+      state.adminFilter = 'needs_ok';
+      syncAdminFilterButtons();
+      renderAdminView();
+    }
+
+    function resetAgentForm(clearImage) {
+      clearTimeout(cxFetchTimer);
+      hideJustWaitPopup();
+      cxFetchSeq += 1;
+      document.getElementById('agentPaymentForm').reset();
+      document.getElementById('payDateInput').value = todayYmd();
+      fillSavedEmp();
+      document.getElementById('agentFormError').classList.add('hidden');
+      clearFetchedCustomerFields();
+      if (clearImage) clearAttachedScreenshot();
+    }
+
+    function syncAdminFilterButtons() {
+      const map = { all: 'all', pending: 'needs_ok', verified: 'approved' };
       document.querySelectorAll('.admin-filter-btn').forEach((btn) => {
-        const active = btn.getAttribute('data-admin-filter') === filter;
+        const key = map[btn.getAttribute('data-admin-filter')] || 'all';
+        const active = state.adminFilter === key;
         btn.className = active
           ? 'admin-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white transition'
           : 'admin-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition';
       });
+    }
+
+    function setAdminFilter(filter) {
+      const map = { all: 'all', pending: 'needs_ok', verified: 'approved' };
+      state.adminFilter = map[filter] || 'all';
+      syncAdminFilterButtons();
       renderAdminView();
     }
 
     async function handleAdminOkClick(recordId) {
       const rec = state.records.find((r) => r.id === recordId);
-      if (!rec || rec.saving) return;   // already saving: ignore extra clicks
+      if (!rec || rec.saving) return;
       const sel = document.getElementById('status-' + rec.id);
       const loanStatus = (sel && sel.value) || rec.loanStatus || 'Part Payment';
       rec.saving = true; closeScreenshotModal(); renderAdminView();
@@ -1074,9 +877,33 @@
       } catch (err) {
         rec.saving = false; showToast('warning', 'Connection problem. Checking the sheet before you retry...'); refreshRecords(false); return;
       }
-      state.records = state.records.filter((r) => r.id !== rec.id);
+      rec.saving = false;
+      rec.status = 'approved';
+      rec.loanStatus = loanStatus;
+      rec.screenshotDeleted = true;
+      rec.sheetSavedLabel = 'Saved in Google Sheet';
       renderAll();
       showToast('success', `Saved to Google Sheet: ${rec.id} (${rec.cxName}). Screenshot deleted.`);
+    }
+
+    async function handleAdminRejectClick(recordId) {
+      const rec = state.records.find((r) => r.id === recordId);
+      if (!rec || rec.saving) return;
+      rec.saving = true; closeScreenshotModal(); renderAdminView();
+      try {
+        const d = await api(null, { action: 'reject', id: rec.id, ...getAuth() });
+        if (!d.ok) { rec.saving = false; renderAdminView(); showToast('warning', 'Not rejected: ' + (d.error || 'server error')); return; }
+      } catch (err) {
+        rec.saving = false; showToast('warning', 'Connection problem. Checking the sheet before you retry...'); refreshRecords(false); return;
+      }
+      rec.saving = false;
+      rec.status = 'rejected';
+      rec.loanStatus = 'Rejected';
+      rec.screenshotDeleted = true;
+      rec.sheetSavedLabel = 'Rejected · Saved in Submissions Only';
+      renderAll();
+      loadMySubs();
+      showToast('warning', `Rejected ${rec.id} (${rec.cxName}). Not saved to Payment Tracker; marked Reject for agent.`);
     }
 
     async function openScreenshotModal(recordId) {
@@ -1093,11 +920,16 @@
       document.getElementById('zoomModalImg').src = rec.screenshotDataUrl;
 
       const okBtn = document.getElementById('zoomModalOkBtn');
-      if (rec.status === 'approved') {
+      const rejBtn = document.getElementById('zoomModalRejectBtn');
+      const actionable = rec.status !== 'approved' && rec.status !== 'rejected';
+      if (!actionable) {
         okBtn.classList.add('hidden');
+        rejBtn.classList.add('hidden');
       } else {
         okBtn.classList.remove('hidden');
+        rejBtn.classList.remove('hidden');
         okBtn.onclick = () => handleAdminOkClick(rec.id);
+        rejBtn.onclick = () => handleAdminRejectClick(rec.id);
       }
 
       const modal = document.getElementById('screenshotZoomModal');
@@ -1113,55 +945,9 @@
       document.getElementById('zoomModalImg').src = '';
     }
 
-    // =======================================================================
-    // 6. GOOGLE SHEETS SETUP DRAWER
-    // =======================================================================
-    // =======================================================================
-    // 7. RENDERING & HELPERS
-    // =======================================================================
     function renderAll() {
-      renderCustomerQuickList();
       renderAgentRecentSubmissions();
       renderAdminView();
-      renderSyncIndicator();
-    }
-
-    function renderSyncIndicator() {
-      const el = document.getElementById('syncStatusIndicator');
-      if (!el) return;
-      if (state.webAppUrl) {
-        el.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500"></span><span class="text-emerald-800 font-semibold">Live Google Sheet Sync Enabled</span>';
-      } else {
-        el.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-500"></span><span>Local Queue Mode (Configure Web App URL in Google Sheets Setup for live sync)</span>';
-      }
-    }
-
-    function renderCustomerQuickList() {
-      const container = document.getElementById('customerQuickList');
-      if (!container) return;
-
-      container.innerHTML = SAMPLE_CUSTOMERS.map(
-        (c) => `
-          <button
-            type="button"
-            onclick="pickCustomerFromList('${escapeHtml(c.cxNumber)}')"
-            class="w-full text-left px-5 py-3 hover:bg-brand-50/50 transition flex items-center justify-between gap-3"
-          >
-            <div class="min-w-0">
-              <div class="flex items-center gap-2 flex-wrap">
-                <span class="text-xs font-bold text-brand-700 bg-brand-50 border border-brand-200/70 px-2 py-0.5 rounded tabular-nums">
-                  ${escapeHtml(c.cxNumber)}
-                </span>
-                <span class="text-sm font-semibold text-slate-900 truncate">${escapeHtml(c.cxName)}</span>
-              </div>
-              <p class="text-xs text-slate-500 mt-0.5 tabular-nums">Loan ID: <strong class="text-slate-700">${escapeHtml(c.loanId)}</strong></p>
-            </div>
-            <span class="text-xs font-bold text-slate-800 bg-slate-100 px-2.5 py-1 rounded-lg tabular-nums shrink-0">
-              ${formatINR(c.cxLoanAmount)}
-            </span>
-          </button>
-        `
-      ).join('');
     }
 
     async function loadMySubs() {
@@ -1182,15 +968,25 @@
       const box = document.getElementById('agentRecentSubmissions'); if (!box) return;
       const d = state.my;
       if (!d) { box.innerHTML = '<p class="text-slate-500">Enter your EMP ID and press Search to see your pending and collected payments.</p>'; return; }
-      const pTotal = d.pending.reduce((s, r) => s + r.amount, 0), dTotal = d.done.reduce((s, r) => s + r.amount, 0);
-      const pend = d.pending.map((r) => `<div class="p-3 rounded-xl bg-amber-50/60 border border-amber-200 flex justify-between gap-2"><div class="min-w-0"><p class="font-bold text-slate-900 truncate">${escapeHtml(r.cxName)}</p><p class="text-slate-500 tabular-nums">${escapeHtml(r.cxNumber)} · ${escapeHtml(r.submittedAt)}</p></div><div class="text-right shrink-0"><p class="font-extrabold text-emerald-700 tabular-nums">${formatINR(r.amount)}</p><p class="text-[11px] font-bold ${r.isDuplicate ? 'text-rose-700' : 'text-amber-800'}">${r.isDuplicate ? 'Duplicate - Pending' : 'Pending OK'}</p></div></div>`).join('') || '<p class="text-slate-500">No pending payments.</p>';
+      const activePending = d.pending.filter((r) => r.status !== 'rejected');
+      const pTotal = activePending.reduce((s, r) => s + r.amount, 0);
+      const dTotal = d.done.reduce((s, r) => s + r.amount, 0);
+      const pend = d.pending.map((r) => {
+        const isRej = r.status === 'rejected' || r.loanStatus === 'Rejected';
+        const cardStyle = isRej ? 'bg-rose-50/70 border-rose-200' : 'bg-amber-50/60 border-amber-200';
+        const statusText = isRej ? 'Reject' : (r.isDuplicate ? 'Duplicate - Pending' : 'Pending OK');
+        const statusColor = isRej ? 'text-rose-700' : (r.isDuplicate ? 'text-rose-700' : 'text-amber-800');
+        return `<div class="p-3 rounded-xl ${cardStyle} border flex justify-between gap-2"><div class="min-w-0"><p class="font-bold text-slate-900 truncate">${escapeHtml(r.cxName)}</p><p class="text-slate-500 tabular-nums">${escapeHtml(r.cxNumber)} · ${escapeHtml(r.submittedAt)}</p></div><div class="text-right shrink-0"><p class="font-extrabold text-emerald-700 tabular-nums">${formatINR(r.amount)}</p><p class="text-[11px] font-bold ${statusColor}">${statusText}</p></div></div>`;
+      }).join('') || '<p class="text-slate-500">No pending or rejected payments.</p>';
       const done = d.done.map((r) => `<div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex justify-between gap-2"><div class="min-w-0"><p class="font-bold text-slate-900 truncate">${escapeHtml(r.cxName)}</p><p class="text-slate-500 tabular-nums">${escapeHtml(r.cxNumber)} · ${escapeHtml(r.date)}</p></div><div class="text-right shrink-0"><p class="font-extrabold text-emerald-700 tabular-nums">${formatINR(r.amount)}</p><p class="text-[11px] font-bold text-slate-600">${escapeHtml(r.loanStatus || '')}</p></div></div>`).join('') || '<p class="text-slate-500">No collections yet.</p>';
-      box.innerHTML = `<div class="grid grid-cols-2 gap-2"><div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200"><p class="text-[11px] font-bold text-amber-800 uppercase">Pending (${d.pending.length})</p><p class="text-sm font-extrabold tabular-nums">${formatINR(pTotal)}</p></div><div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200"><p class="text-[11px] font-bold text-emerald-800 uppercase">Collected (${d.done.length})</p><p class="text-sm font-extrabold tabular-nums">${formatINR(dTotal)}</p></div></div><p class="font-bold text-slate-700 pt-1">Pending cases</p>${pend}<p class="font-bold text-slate-700 pt-1">Collections</p>${done}`;
+      box.innerHTML = `<div class="grid grid-cols-2 gap-2"><div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200"><p class="text-[11px] font-bold text-amber-800 uppercase">Pending (${activePending.length})</p><p class="text-sm font-extrabold tabular-nums">${formatINR(pTotal)}</p></div><div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200"><p class="text-[11px] font-bold text-emerald-800 uppercase">Collected (${d.done.length})</p><p class="text-sm font-extrabold tabular-nums">${formatINR(dTotal)}</p></div></div><p class="font-bold text-slate-700 pt-1">Pending / Rejected cases</p>${pend}<p class="font-bold text-slate-700 pt-1">Collections</p>${done}`;
     }
 
     function renderAdminView() {
-      const pendingItems = state.records.filter((r) => r.status !== 'approved');
-      const approvedItems = state.records.filter((r) => r.status === 'approved');
+      const selectedDate = state.adminDate || todayYmd();
+      const dateRecords = state.records.filter((r) => (r.payDate || '') === selectedDate);
+      const pendingItems = dateRecords.filter((r) => r.status !== 'approved' && r.status !== 'rejected');
+      const approvedItems = dateRecords.filter((r) => r.status === 'approved');
       const totalCollected = approvedItems.reduce((sum, r) => sum + (Number(r.collectedAmount) || 0), 0);
 
       document.getElementById('pendingCountBadge').textContent = String(pendingItems.length);
@@ -1201,189 +997,67 @@
       const listEl = document.getElementById('adminQueueList');
       if (!listEl) return;
 
-      const visibleRecords = state.records.filter((r) => {
-        if (state.adminFilter === 'pending') return r.status !== 'approved';
-        if (state.adminFilter === 'verified') return r.status === 'approved';
+      const visibleRecords = dateRecords.filter((r) => {
+        if (state.adminFilter === 'needs_ok') return r.status !== 'approved' && r.status !== 'rejected';
+        if (state.adminFilter === 'approved') return r.status === 'approved';
         return true;
       });
 
       if (!visibleRecords.length) {
-        listEl.innerHTML = `
-          <div class="p-10 text-center space-y-1">
-            <p class="text-sm font-bold text-slate-800">No payments in this filter</p>
-            <p class="text-xs text-slate-500">Switch filters or submit a payment from the Agent View.</p>
-          </div>
-        `;
+        listEl.innerHTML = `<div class="p-10 text-center space-y-1"><p class="text-sm font-bold text-slate-800">No payments for ${escapeHtml(selectedDate)}</p><p class="text-xs text-slate-500">New submissions on this date will appear in Needs OK.</p></div>`;
         return;
       }
 
-      listEl.innerHTML = visibleRecords
-        .map((r) => {
-          const isApproved = r.status === 'approved';
-          const showDupBadge = r.isDuplicate;
-          const hasImage = Boolean(r.hasShot || r.screenshotDataUrl) && !r.screenshotDeleted;
+      listEl.innerHTML = visibleRecords.map((r) => {
+        const isApproved = r.status === 'approved';
+        const isRejected = r.status === 'rejected';
+        const showDupBadge = r.isDuplicate;
+        const hasImage = Boolean(r.hasShot || r.screenshotDataUrl) && !r.screenshotDeleted;
 
-          const statusPill = isApproved
-            ? `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Approved &amp; Saved</span>`
-            : `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">Pending OK</span>`;
+        const statusPill = isApproved
+          ? `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Approved &amp; Saved</span>`
+          : (isRejected
+            ? `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200">Rejected</span>`
+            : `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">Pending OK</span>`);
 
-          const dupPill = showDupBadge
-            ? `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200">⚠ Duplicate Flagged</span>`
-            : '';
+        const dupPill = showDupBadge
+          ? `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200">⚠ Duplicate Flagged</span>`
+          : '';
 
-          const screenshotBlock = hasImage
-            ? `
-              <div class="flex items-center gap-3">
-                <button
-                  type="button"
-                  onclick="openScreenshotModal('${escapeHtml(r.id)}')"
-                  class="w-24 h-16 rounded-xl overflow-hidden border border-slate-200 bg-slate-100 shrink-0 hover:ring-2 hover:ring-brand-500 transition"
-                  title="Click to enlarge screenshot"
-                >
-                  <img src="${r.screenshotDataUrl || r.thumb || 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='}" alt="Payment screenshot for ${escapeHtml(r.cxNumber)}" class="w-full h-full object-cover" />
-                </button>
-                <div class="min-w-0">
-                  <button
-                    type="button"
-                    onclick="openScreenshotModal('${escapeHtml(r.id)}')"
-                    class="text-xs font-bold text-brand-700 hover:underline"
-                  >
-                    Preview Image
-                  </button>
-                  <p class="text-[11px] text-slate-500 truncate max-w-[160px]">${escapeHtml(r.screenshotName || 'screenshot')}</p>
-                </div>
-              </div>
-            `
-            : `
-              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 border border-slate-200">
-                Screenshot Deleted
-              </span>
-            `;
+        const screenshotBlock = hasImage
+          ? `<div class="flex items-center gap-3"><button type="button" onclick="openScreenshotModal('${escapeHtml(r.id)}')" class="w-24 h-16 rounded-xl overflow-hidden border border-slate-200 bg-slate-100 shrink-0 hover:ring-2 hover:ring-brand-500 transition"><img src="${r.screenshotDataUrl || r.thumb || 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='}" alt="Payment screenshot for ${escapeHtml(r.cxNumber)}" class="w-full h-full object-cover" /></button><div class="min-w-0"><button type="button" onclick="openScreenshotModal('${escapeHtml(r.id)}')" class="text-xs font-bold text-brand-700 hover:underline">Preview Image</button><p class="text-[11px] text-slate-500 truncate max-w-[160px]">${escapeHtml(r.screenshotName || 'screenshot')}</p></div></div>`
+          : `<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 border border-slate-200">${isRejected ? 'Rejected' : 'Screenshot Deleted'}</span>`;
 
-          const savingPill = '<span class="text-xs font-bold text-slate-600 bg-slate-100 border border-slate-200 px-3 py-2 rounded-xl">Saving...</span>';
-          const defStatus = r.loanStatus || (Number(r.collectedAmount) >= Number(r.cxLoanAmount) ? 'Closed' : 'Part Payment');
-          const actionControl = !isApproved
-            ? `
-              <select id="status-${escapeHtml(r.id)}" class="mr-2 rounded-lg border border-slate-300 bg-white px-2 py-2 text-xs font-semibold text-slate-800"><option ${defStatus==='Part Payment'?'selected':''}>Part Payment</option><option ${defStatus==='Closed'?'selected':''}>Closed</option></select>
-              <button
-                type="button"
-                onclick="handleAdminOkClick('${escapeHtml(r.id)}')"
-                class="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl text-sm font-extrabold text-white bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 shadow-2xs transition cursor-pointer"
-              >
-                <span>OK</span>
-              </button>
-            `
-            : `
-              <span class="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl">
-                Saved · Proof Deleted
-              </span>
-            `;
+        const savingPill = '<span class="text-xs font-bold text-slate-600 bg-slate-100 border border-slate-200 px-3 py-2 rounded-xl">Saving...</span>';
+        const defStatus = r.loanStatus || (Number(r.collectedAmount) >= Number(r.cxLoanAmount) ? 'Closed' : 'Part Payment');
+        const actionControl = (!isApproved && !isRejected)
+          ? `<div class="flex flex-wrap items-center justify-end gap-2"><select id="status-${escapeHtml(r.id)}" class="rounded-lg border border-slate-300 bg-white px-2 py-2 text-xs font-semibold text-slate-800"><option ${defStatus==='Part Payment'?'selected':''}>Part Payment</option><option ${defStatus==='Closed'?'selected':''}>Closed</option></select><button type="button" onclick="handleAdminRejectClick('${escapeHtml(r.id)}')" class="inline-flex items-center justify-center px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold text-white bg-rose-600 hover:bg-rose-700 active:bg-rose-800 shadow-2xs transition cursor-pointer">Reject</button><button type="button" onclick="handleAdminOkClick('${escapeHtml(r.id)}')" class="inline-flex items-center justify-center px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold text-white bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 shadow-2xs transition cursor-pointer">OK</button></div>`
+          : (isApproved
+            ? `<span class="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl">Saved · Proof Deleted</span>`
+            : `<span class="text-xs font-bold text-rose-700 bg-rose-50 border border-rose-200 px-3 py-1.5 rounded-xl">Rejected · Not in Tracker</span>`);
 
-          return `
-            <div class="p-4 sm:px-6 sm:py-4 hover:bg-slate-50/70 transition">
-              <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
-                <div class="lg:col-span-6 space-y-1">
-                  <div class="flex flex-wrap items-center gap-2">
-                    <span class="text-xs font-extrabold px-2 py-0.5 rounded bg-brand-50 text-brand-800 border border-brand-200 tabular-nums">
-                      CX ${escapeHtml(r.cxNumber)}
-                    </span>
-                    <span class="text-sm font-bold text-slate-900">${escapeHtml(r.cxName)}</span>
-                    ${statusPill}
-                    ${dupPill}
-                  </div>
-                  <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-600 tabular-nums">
-                    <span>Loan ID: <strong class="text-slate-800">${escapeHtml(r.loanId)}</strong></span>
-                    <span>Loan Amt: <strong class="text-slate-800">${formatINR(r.cxLoanAmount)}</strong></span>
-                    <span>Collected: <strong class="text-emerald-700 font-extrabold">${formatINR(r.collectedAmount)}</strong></span>
-                    <span>EMP ID: <strong class="text-slate-800">${escapeHtml(r.empId)}</strong></span>
-                    <span>Caller: <strong class="text-slate-800">${escapeHtml(r.callerName || '-')}</strong></span>
-                  </div>
-                  <p class="text-[11px] text-slate-500 tabular-nums">
-                    ${escapeHtml(r.id)} · ${escapeHtml(r.submittedAt)} · <span class="font-medium text-slate-600">${escapeHtml(r.sheetSavedLabel)}</span>
-                  </p>
-                </div>
-
-                <div class="lg:col-span-4">
-                  ${screenshotBlock}
-                </div>
-
-                <div class="lg:col-span-2 flex lg:justify-end items-center">
-                  ${r.saving ? savingPill : actionControl}
-                </div>
-              </div>
-            </div>
-          `;
-        })
-        .join('');
+        return `<div class="p-4 sm:px-6 sm:py-4 hover:bg-slate-50/70 transition"><div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center"><div class="lg:col-span-6 space-y-1"><div class="flex flex-wrap items-center gap-2"><span class="text-xs font-extrabold px-2 py-0.5 rounded bg-brand-50 text-brand-800 border border-brand-200 tabular-nums">CX ${escapeHtml(r.cxNumber)}</span><span class="text-sm font-bold text-slate-900">${escapeHtml(r.cxName)}</span>${statusPill}${dupPill}</div><div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-600 tabular-nums"><span>Loan ID: <strong class="text-slate-800">${escapeHtml(r.loanId)}</strong></span><span>Loan Amt: <strong class="text-slate-800">${formatINR(r.cxLoanAmount)}</strong></span><span>Collected: <strong class="text-emerald-700 font-extrabold">${formatINR(r.collectedAmount)}</strong></span><span>EMP ID: <strong class="text-slate-800">${escapeHtml(r.empId)}</strong></span><span>Caller: <strong class="text-slate-800">${escapeHtml(r.callerName || '-')}</strong></span></div><p class="text-[11px] text-slate-500 tabular-nums">${escapeHtml(r.id)} · ${escapeHtml(r.submittedAt)} · Date: <strong class="text-slate-700">${escapeHtml(r.payDate || '')}</strong> · <span class="font-medium text-slate-600">${escapeHtml(r.sheetSavedLabel)}</span></p></div><div class="lg:col-span-4">${screenshotBlock}</div><div class="lg:col-span-2 flex lg:justify-end items-center">${r.saving ? savingPill : actionControl}</div></div></div>`;
+      }).join('');
     }
 
     function showToast(type, message) {
       const banner = document.getElementById('toastBanner');
       const inner = document.getElementById('toastInner');
       const msgEl = document.getElementById('toastMessage');
-
       const palette = {
         success: 'bg-emerald-50 border-emerald-200 text-emerald-900',
         warning: 'bg-amber-50 border-amber-300 text-amber-950',
         info: 'bg-brand-50 border-brand-200 text-brand-900',
       };
-
       inner.className = `flex items-center justify-between gap-3 px-4 py-3 rounded-xl border text-xs sm:text-sm font-semibold shadow-xs ${palette[type] || palette.info}`;
       msgEl.textContent = message;
       banner.classList.remove('hidden');
     }
 
-    function hideToast() {
-      document.getElementById('toastBanner').classList.add('hidden');
-    }
-
-    function copyToClipboard(text, successMessage) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.setAttribute('readonly', '');
-      ta.style.position = 'absolute';
-      ta.style.left = '-9999px';
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand('copy');
-        showToast('success', successMessage || 'Copied to clipboard.');
-      } catch (err) {
-        showToast('warning', 'Copy failed. Please copy manually.');
-      }
-      document.body.removeChild(ta);
-    }
-
-    function formatINR(num) {
-      const val = Number(num) || 0;
-      return '₹' + val.toLocaleString('en-IN');
-    }
-
-    function formatNow() {
-      return new Date().toLocaleString('en-IN', {
-        day: '2-digit',
-        month: 'short',
-        year: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit',
-      });
-    }
-
+    function hideToast() { document.getElementById('toastBanner').classList.add('hidden'); }
+    function formatINR(num) { return '₹' + (Number(num) || 0).toLocaleString('en-IN'); }
     function escapeHtml(str) {
-      return String(str ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    function escapeXml(str) {
-      return String(str ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+      return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
     document.addEventListener('paste', (e) => {
@@ -1403,19 +1077,14 @@
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        closeDuplicateModal();
-        closeScreenshotModal();
-      }
+      if (e.key === 'Escape') { closeDuplicateModal(); closeScreenshotModal(); }
     });
 
     window.addEventListener('DOMContentLoaded', () => {
-      loadState();
       setDefaultDate();
       fillSavedEmp();
       setupDropZone();
-      updateRoleLinks();
-
+      syncAdminFilterButtons();
       const params = new URLSearchParams(window.location.search);
       const initialRole = (params.get('role') || '').toLowerCase() === 'admin' ? 'admin' : 'agent';
       setRoleView(initialRole, false);
