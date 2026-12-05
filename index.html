@@ -3,49 +3,96 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kashti 🤝 Sayyam Collections Loan Payment Tracker — PAYMENT_TRACKER</title>
+  <title>Kashti 🤝 Sayyam Collections — Loan Payment Tracker</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', '-apple-system', 'sans-serif'],
           },
           colors: {
             brand: {
-              50: '#eff6ff',
-              100: '#dbeafe',
-              200: '#bfdbfe',
-              600: '#2563eb',
-              700: '#1d4ed8',
-              800: '#1e40af',
+              50: '#f4effb',
+              100: '#e8ddf6',
+              200: '#d2bdea',
+              500: '#7d5fb5',
+              600: '#6b4fa3',
+              700: '#5a3f8f',
+              800: '#47317a',
             },
           },
         },
       },
     };
   </script>
+  <style>
+    body {
+      background:
+        radial-gradient(ellipse 55% 58% at 50% 46%, #f9e7e8 0%, rgba(249,231,232,0) 72%),
+        radial-gradient(ellipse 46% 60% at 0% 28%, #6fb7c6 0%, rgba(111,183,198,0) 72%),
+        radial-gradient(ellipse 46% 64% at 100% 40%, #9a86b0 0%, rgba(154,134,176,0) 72%),
+        radial-gradient(ellipse 62% 36% at 55% 0%, #d795ab 0%, rgba(215,149,171,0) 76%),
+        radial-gradient(ellipse 62% 36% at 50% 100%, #e8c3e2 0%, rgba(232,195,226,0) 76%),
+        #efe0ea;
+      background-attachment: fixed;
+    }
+    header.sticky {
+      background: rgba(255,255,255,.55) !important;
+      -webkit-backdrop-filter: blur(18px) saturate(1.2);
+      backdrop-filter: blur(18px) saturate(1.2);
+      border-color: rgba(255,255,255,.7) !important;
+    }
+    main .bg-white {
+      background: rgba(255,255,255,.68) !important;
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      border-color: rgba(255,255,255,.8) !important;
+    }
+    main .rounded-2xl { box-shadow: 0 10px 34px -14px rgba(90,63,143,.28); }
+    main input.bg-white, main select.bg-white { background: rgba(255,255,255,.92) !important; backdrop-filter: none; }
+    main .bg-slate-50\/70 { background: rgba(255,255,255,.35) !important; }
+    #adminLoginBtn { background: linear-gradient(135deg, #5a3f8f, #3f8da0) !important; }
+    main .admin-filter-btn.bg-slate-900 { background: #5a3f8f !important; }
+    .brand-mark { background: linear-gradient(135deg, #6fb7c6, #9a86b0); }
+    .neon-title {
+      display: inline-block;
+      padding: .2rem .8rem .3rem;
+      border-radius: .8rem;
+      color: #fff;
+      background: linear-gradient(135deg, #1d1236, #2a1a4d);
+      border: 1px solid rgba(255,122,217,.55);
+      text-shadow: 0 0 3px #fff, 0 0 8px #ff7ad9, 0 0 18px #ff7ad9, 0 0 32px #7ee7ff;
+      box-shadow: 0 0 10px rgba(255,122,217,.5), 0 0 26px rgba(126,231,255,.35), inset 0 0 12px rgba(255,122,217,.18);
+      animation: neonPulse 3.2s ease-in-out infinite;
+    }
+    @keyframes neonPulse {
+      0%, 100% { text-shadow: 0 0 3px #fff, 0 0 8px #ff7ad9, 0 0 18px #ff7ad9, 0 0 32px #7ee7ff; }
+      50% { text-shadow: 0 0 2px #fff, 0 0 5px #ff7ad9, 0 0 12px #ff7ad9, 0 0 22px #7ee7ff; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+  </style>
 </head>
-<body class="bg-slate-50 text-slate-900 min-h-screen antialiased selection:bg-brand-100 selection:text-brand-800">
+<body class="text-slate-900 min-h-screen antialiased selection:bg-brand-100 selection:text-brand-800">
 
   <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-2xs">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
         <div class="flex items-center justify-between gap-3">
           <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-brand-700 text-white flex items-center justify-center font-extrabold text-lg shadow-xs">
+            <div class="brand-mark w-10 h-10 rounded-xl text-white flex items-center justify-center font-extrabold text-lg shadow-md">
               ₹
             </div>
             <div>
-              <h1 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900">
+              <h1 class="neon-title text-lg sm:text-xl font-extrabold tracking-tight">
                 Kashti 🤝 Sayyam Collections 
               </h1>
               <p class="text-xs text-slate-500">
-                Sheet: <span class="font-semibold text-slate-700">Loan Payment Tracker</span>
+                <span class="font-semibold text-slate-700">Loan Payment Tracker</span>
               </p>
             </div>
           </div>
@@ -208,7 +255,7 @@
             <input id="myEmpInput" type="text" placeholder="Your EMP ID" onkeydown="if(event.key==='Enter'){event.preventDefault();loadMySubs();}" class="flex-1 min-w-0 rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold uppercase text-slate-900 outline-none focus:border-brand-600 focus:ring-4 focus:ring-brand-600/15" />
             <button type="button" onclick="loadMySubs()" class="px-4 py-2 rounded-xl text-sm font-bold text-white bg-brand-700 hover:bg-brand-800 transition">Search</button>
           </div>
-          <div id="agentRecentSubmissions" class="space-y-2.5 text-xs max-h-[460px] overflow-y-auto"></div>
+          <div id="agentRecentSubmissions" class="space-y-2.5 text-xs max-h-[520px] overflow-y-auto"></div>
         </div>
       </div>
     </section>
@@ -218,6 +265,7 @@
         <div>
           <span class="text-[11px] font-bold uppercase tracking-wider text-brand-700">Date Filter</span>
           <h2 class="text-base font-bold text-slate-900">Date-wise Collection &amp; Approvals</h2>
+          <p id="adminDateNote" class="text-xs text-slate-500 mt-0.5"></p>
         </div>
         <div class="flex items-center gap-2">
           <input
@@ -234,7 +282,7 @@
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs">
           <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Pending / Flagged Review</p>
           <p id="kpiPendingCount" class="mt-1.5 text-2xl font-extrabold text-amber-700 tabular-nums">0</p>
-          <p class="text-xs text-slate-500 mt-1">Awaiting Admin "OK" or "Reject"</p>
+          <p id="kpiPendingSub" class="text-xs text-slate-500 mt-1">Awaiting Admin "OK" or "Reject"</p>
         </div>
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs">
           <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Approved &amp; Saved</p>
@@ -254,12 +302,12 @@
             <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Admin Approval Console</span>
             <h2 class="text-lg font-bold text-slate-900">Submitted Payments &amp; Screenshot Review</h2>
             <p class="text-xs text-slate-500">
-              <strong class="text-slate-800">OK</strong> saves to Google Sheet &amp; deletes screenshot; <strong class="text-slate-800">Reject</strong> marks Rejected in Submissions only.
+              <strong class="text-slate-800">OK</strong> saves to Google Sheet &amp; keeps screenshot saved; <strong class="text-slate-800">Reject</strong> saves remark &amp; marks Rejected for agent.
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-1.5">
             <button type="button" data-admin-filter="all" onclick="setAdminFilter('all')" class="admin-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">All</button>
-            <button type="button" data-admin-filter="pending" onclick="setAdminFilter('pending')" class="admin-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white transition">Needs OK</button>
+            <button type="button" data-admin-filter="pending" onclick="setAdminFilter('pending')" class="admin-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white transition">Needs OK (all dates)</button>
             <button type="button" data-admin-filter="verified" onclick="setAdminFilter('verified')" class="admin-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">Approved</button>
           </div>
         </div>
@@ -323,7 +371,7 @@
       <div class="px-5 py-3.5 border-t border-slate-100 bg-white flex items-center justify-end gap-2.5">
         <button type="button" onclick="closeScreenshotModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">Close</button>
         <button type="button" id="zoomModalRejectBtn" class="px-4 py-2 rounded-xl text-xs font-bold text-white bg-rose-600 hover:bg-rose-700 transition">Reject</button>
-        <button type="button" id="zoomModalOkBtn" class="px-4 py-2 rounded-xl text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 transition">OK (Save &amp; Delete Screenshot)</button>
+        <button type="button" id="zoomModalOkBtn" class="px-4 py-2 rounded-xl text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 transition">OK (Save Screenshot &amp; Approve)</button>
       </div>
     </div>
   </div>
@@ -369,6 +417,7 @@
     let waitPopupTimer = null;
     let cxFetchSeq = 0;
     const cxCache = new Map();
+    const shotCache = {};
 
     function todayYmd() {
       const d = new Date(), p = (n) => String(n).padStart(2, '0');
@@ -381,6 +430,7 @@
       m.classList.remove('hidden');
       m.classList.add('flex');
     }
+
     function hideJustWaitPopup() {
       clearTimeout(waitPopupTimer);
       waitPopupTimer = null;
@@ -444,16 +494,21 @@
       try {
         const d = await api({ action: 'list', ...auth });
         if (!d.ok) { adminLogout(); openAdminLogin(); return; }
-        const old = {}, sv = {};
-        state.records.forEach((r) => { if (r.screenshotDataUrl) old[r.id] = r.screenshotDataUrl; if (r.saving) sv[r.id] = true; });
+        const old = {}, sv = {}, rem = {};
+        state.records.forEach((r) => {
+          if (r.screenshotDataUrl) old[r.id] = r.screenshotDataUrl;
+          if (r.saving) sv[r.id] = true;
+          if (typeof r.adminRemarkDraft === 'string') rem[r.id] = r.adminRemarkDraft;
+        });
         state.records = d.records.map((r) => ({
           ...r,
           payDate: r.payDate || todayYmd(),
           saving: !!sv[r.id],
           screenshotDataUrl: old[r.id] || null,
-          screenshotDeleted: r.status === 'approved' || r.status === 'rejected',
+          screenshotDeleted: false,
+          adminRemarkDraft: rem[r.id] !== undefined ? rem[r.id] : (r.adminRemark || ''),
           sheetSavedLabel: r.status === 'approved'
-            ? 'Saved in Google Sheet'
+            ? 'Saved in Google Sheet · Screenshot Saved'
             : (r.status === 'rejected' ? 'Rejected · Saved in Submissions Only' : 'Pending Admin OK / Reject')
         }));
         renderAll();
@@ -461,7 +516,7 @@
       } catch (err) { showToast('warning', 'Could not load from Google Sheet: ' + err.message); }
     }
 
-    function compressImage(dataUrl, max = 1100, q = 0.65) {
+    function compressImage(dataUrl, max = 950, q = 0.6) {
       return new Promise((resolve) => {
         const img = new Image();
         img.onload = () => {
@@ -508,6 +563,7 @@
         agentSection.classList.remove('hidden');
         tabAgent.className = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition bg-white text-brand-700 shadow-2xs';
         tabAdmin.className = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-600 hover:text-slate-900';
+        if (getSavedEmp()) loadMySubs();
       }
     }
 
@@ -539,7 +595,7 @@
 
       cxFetchTimer = setTimeout(() => {
         autoFetchCustomer(cxNumber, seq);
-      }, 200);
+      }, 120);
     }
 
     async function autoFetchCustomer(cxNumber, seq) {
@@ -563,7 +619,7 @@
           if (seq === cxFetchSeq && document.getElementById('cxNumberInput').value.trim() === cxNumber) {
             showJustWaitPopup('🏃‍➡️ Just wait...');
           }
-        }, 350);
+        }, 450);
 
         try {
           const sep = state.webAppUrl.includes('?') ? '&' : '?';
@@ -614,7 +670,7 @@
           el.classList.add('border-emerald-500', 'bg-emerald-50/70');
           setTimeout(() => {
             el.classList.remove('border-emerald-500', 'bg-emerald-50/70');
-          }, 700);
+          }, 600);
         });
       }
     }
@@ -739,7 +795,7 @@
       if (btn) { btn.disabled = true; btn.style.opacity = '0.6'; }
       try {
         const shot = await compressImage(draft.screenshotDataUrl);
-        const thumb = await compressImage(draft.screenshotDataUrl, 220, 0.5);
+        const thumb = await compressImage(draft.screenshotDataUrl, 200, 0.45);
         const { screenshotDataUrl, ...rest } = draft;
         const d = await api(null, { action: 'submit', confirmDuplicate, ...rest, screenshot: shot, thumb });
         if (d.duplicate) {
@@ -747,11 +803,20 @@
           state.pendingDuplicateItem = { submissionDraft: draft, msg };
           openDuplicatePopup(draft, msg);
         } else if (d.ok) {
+          shotCache[d.id] = shot;
           state.records.unshift({
-            ...draft, id: d.id, submittedAt: d.submittedAt,
+            ...draft,
+            id: d.id,
+            submittedAt: d.submittedAt,
             payDate: d.payDate || draft.payDate,
             status: d.isDuplicate ? 'duplicate_flagged' : 'pending',
-            isDuplicate: d.isDuplicate, screenshotDataUrl: null,
+            isDuplicate: d.isDuplicate,
+            hasShot: true,
+            screenshotDataUrl: shot,
+            screenshotUrl: d.screenshotUrl || '',
+            thumb: thumb,
+            adminRemark: '',
+            adminRemarkDraft: '',
             sheetSavedLabel: d.isDuplicate ? 'Duplicate · Sent to Admin' : 'Sent to Admin',
           });
           saveEmp(draft.empId);
@@ -874,24 +939,29 @@
       try {
         const d = await api(null, { action: 'approve', id: rec.id, loanStatus, ...getAuth() });
         if (!d.ok) { rec.saving = false; renderAdminView(); showToast('warning', 'Not saved: ' + (d.error || 'server error')); return; }
+        if (d.screenshotUrl) rec.screenshotUrl = d.screenshotUrl;
       } catch (err) {
         rec.saving = false; showToast('warning', 'Connection problem. Checking the sheet before you retry...'); refreshRecords(false); return;
       }
       rec.saving = false;
       rec.status = 'approved';
       rec.loanStatus = loanStatus;
-      rec.screenshotDeleted = true;
-      rec.sheetSavedLabel = 'Saved in Google Sheet';
+      rec.hasShot = true;
+      rec.screenshotDeleted = false;
+      rec.sheetSavedLabel = 'Saved in Google Sheet · Screenshot Saved';
       renderAll();
-      showToast('success', `Saved to Google Sheet: ${rec.id} (${rec.cxName}). Screenshot deleted.`);
+      showToast('success', `Saved to Google Sheet: ${rec.id} (${rec.cxName}). Screenshot saved.`);
     }
 
     async function handleAdminRejectClick(recordId) {
       const rec = state.records.find((r) => r.id === recordId);
       if (!rec || rec.saving) return;
+      const remInput = document.getElementById('remark-' + rec.id);
+      const remark = remInput ? remInput.value.trim() : (rec.adminRemarkDraft || '').trim();
+      rec.adminRemarkDraft = remark;
       rec.saving = true; closeScreenshotModal(); renderAdminView();
       try {
-        const d = await api(null, { action: 'reject', id: rec.id, ...getAuth() });
+        const d = await api(null, { action: 'reject', id: rec.id, remark, ...getAuth() });
         if (!d.ok) { rec.saving = false; renderAdminView(); showToast('warning', 'Not rejected: ' + (d.error || 'server error')); return; }
       } catch (err) {
         rec.saving = false; showToast('warning', 'Connection problem. Checking the sheet before you retry...'); refreshRecords(false); return;
@@ -899,29 +969,64 @@
       rec.saving = false;
       rec.status = 'rejected';
       rec.loanStatus = 'Rejected';
-      rec.screenshotDeleted = true;
+      rec.adminRemark = remark;
       rec.sheetSavedLabel = 'Rejected · Saved in Submissions Only';
       renderAll();
       loadMySubs();
-      showToast('warning', `Rejected ${rec.id} (${rec.cxName}). Not saved to Payment Tracker; marked Reject for agent.`);
+      showToast('warning', `Rejected ${rec.id} (${rec.cxName}). Not saved to Payment Tracker; remark shared with agent.`);
     }
 
-    async function openScreenshotModal(recordId) {
-      const rec = state.records.find((r) => r.id === recordId);
-      if (!rec) return;
-      if (!rec.screenshotDataUrl) {
-        showToast('info', 'Loading screenshot...');
-        try { const sh = await api({ action: 'shot', id: rec.id, ...getAuth() }); if (sh.ok) rec.screenshotDataUrl = sh.dataUrl; } catch (e) {}
-        if (!rec.screenshotDataUrl) { showToast('warning', 'Could not load screenshot.'); return; }
+    async function openAgentScreenshot(index) {
+      const d = state.my;
+      const item = d && d.pending && d.pending[index];
+      if (!item) return;
+      await openPreviewBox({
+        title: `${item.cxName} — CX ${item.cxNumber}`,
+        subtitle: `Collected: ${formatINR(item.amount)} · Status: ${item.status === 'rejected' ? 'Reject' : 'Pending OK'}`,
+        id: item.id,
+        dataUrl: item.thumb || shotCache[item.id] || '',
+        url: item.screenshotUrl || '',
+        allowAdminActions: false,
+      });
+    }
+
+    async function openAgentDoneScreenshot(index) {
+      const d = state.my;
+      const item = d && d.done && d.done[index];
+      if (!item) return;
+      await openPreviewBox({
+        title: `${item.cxName} — CX ${item.cxNumber}`,
+        subtitle: `Collected: ${formatINR(item.amount)} · ${item.loanStatus || 'Approved'}`,
+        id: item.id || '',
+        dataUrl: '',
+        url: item.screenshotUrl || '',
+        allowAdminActions: false,
+      });
+    }
+
+    async function openPreviewBox({ title, subtitle, id, dataUrl, url, allowAdminActions, rec }) {
+      let src = dataUrl || '';
+      if (!src && id && state.webAppUrl) {
+        try {
+          const auth = getAuth();
+          const params = auth.user ? { action: 'shot', id, ...auth } : { action: 'shot', id, empId: getSavedEmp() };
+          const sh = await api(params);
+          if (sh.ok && sh.dataUrl) src = sh.dataUrl;
+        } catch (e) {}
+      }
+      if (!src && url) src = url;
+      if (!src) {
+        showToast('warning', 'Screenshot preview is not available yet.');
+        return;
       }
 
-      document.getElementById('zoomModalTitle').textContent = `${rec.cxName} — CX ${rec.cxNumber}`;
-      document.getElementById('zoomModalSubtitle').textContent = `Loan ID: ${rec.loanId} · Collected: ${formatINR(rec.collectedAmount)} · EMP: ${rec.empId}`;
-      document.getElementById('zoomModalImg').src = rec.screenshotDataUrl;
+      document.getElementById('zoomModalTitle').textContent = title;
+      document.getElementById('zoomModalSubtitle').textContent = subtitle;
+      document.getElementById('zoomModalImg').src = src;
 
       const okBtn = document.getElementById('zoomModalOkBtn');
       const rejBtn = document.getElementById('zoomModalRejectBtn');
-      const actionable = rec.status !== 'approved' && rec.status !== 'rejected';
+      const actionable = Boolean(allowAdminActions && rec && rec.status !== 'approved' && rec.status !== 'rejected');
       if (!actionable) {
         okBtn.classList.add('hidden');
         rejBtn.classList.add('hidden');
@@ -935,6 +1040,26 @@
       const modal = document.getElementById('screenshotZoomModal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
+    }
+
+    async function openScreenshotModal(recordId) {
+      const rec = state.records.find((r) => r.id === recordId);
+      if (!rec) return;
+      if (!rec.screenshotDataUrl && rec.hasShot) {
+        try {
+          const sh = await api({ action: 'shot', id: rec.id, ...getAuth() });
+          if (sh.ok && sh.dataUrl) rec.screenshotDataUrl = sh.dataUrl;
+        } catch (e) {}
+      }
+      await openPreviewBox({
+        title: `${rec.cxName} — CX ${rec.cxNumber}`,
+        subtitle: `Loan ID: ${rec.loanId} · Collected: ${formatINR(rec.collectedAmount)} · EMP: ${rec.empId}`,
+        id: rec.id,
+        dataUrl: rec.screenshotDataUrl || rec.thumb || '',
+        url: rec.screenshotUrl || '',
+        allowAdminActions: true,
+        rec,
+      });
     }
 
     function closeScreenshotModal(event) {
@@ -971,48 +1096,98 @@
       const activePending = d.pending.filter((r) => r.status !== 'rejected');
       const pTotal = activePending.reduce((s, r) => s + r.amount, 0);
       const dTotal = d.done.reduce((s, r) => s + r.amount, 0);
-      const pend = d.pending.map((r) => {
+
+      const pend = d.pending.map((r, idx) => {
         const isRej = r.status === 'rejected' || r.loanStatus === 'Rejected';
         const cardStyle = isRej ? 'bg-rose-50/70 border-rose-200' : 'bg-amber-50/60 border-amber-200';
         const statusText = isRej ? 'Reject' : (r.isDuplicate ? 'Duplicate - Pending' : 'Pending OK');
         const statusColor = isRej ? 'text-rose-700' : (r.isDuplicate ? 'text-rose-700' : 'text-amber-800');
-        return `<div class="p-3 rounded-xl ${cardStyle} border flex justify-between gap-2"><div class="min-w-0"><p class="font-bold text-slate-900 truncate">${escapeHtml(r.cxName)}</p><p class="text-slate-500 tabular-nums">${escapeHtml(r.cxNumber)} · ${escapeHtml(r.submittedAt)}</p></div><div class="text-right shrink-0"><p class="font-extrabold text-emerald-700 tabular-nums">${formatINR(r.amount)}</p><p class="text-[11px] font-bold ${statusColor}">${statusText}</p></div></div>`;
+        const remarkHtml = isRej
+          ? `<div class="mt-2 p-2 rounded-lg bg-white/90 border border-rose-200 text-[11px] text-slate-700"><span class="font-bold text-rose-800">Admin Remark:</span> ${escapeHtml(r.adminRemark || 'No remark added')}</div>`
+          : '';
+        const shotBtn = (!isRej && (r.hasShot || r.thumb || r.id || r.screenshotUrl))
+          ? `<button type="button" onclick="openAgentScreenshot(${idx})" class="mt-1.5 text-[11px] font-bold text-brand-700 hover:underline">View Screenshot</button>`
+          : '';
+        return `<div class="p-3 rounded-xl ${cardStyle} border space-y-1"><div class="flex justify-between gap-2"><div class="min-w-0"><p class="font-bold text-slate-900 truncate">${escapeHtml(r.cxName)}</p><p class="text-slate-500 tabular-nums">${escapeHtml(r.cxNumber)} · ${escapeHtml(r.submittedAt)}</p>${shotBtn}</div><div class="text-right shrink-0"><p class="font-extrabold text-emerald-700 tabular-nums">${formatINR(r.amount)}</p><p class="text-[11px] font-bold ${statusColor}">${statusText}</p></div></div>${remarkHtml}</div>`;
       }).join('') || '<p class="text-slate-500">No pending or rejected payments.</p>';
-      const done = d.done.map((r) => `<div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex justify-between gap-2"><div class="min-w-0"><p class="font-bold text-slate-900 truncate">${escapeHtml(r.cxName)}</p><p class="text-slate-500 tabular-nums">${escapeHtml(r.cxNumber)} · ${escapeHtml(r.date)}</p></div><div class="text-right shrink-0"><p class="font-extrabold text-emerald-700 tabular-nums">${formatINR(r.amount)}</p><p class="text-[11px] font-bold text-slate-600">${escapeHtml(r.loanStatus || '')}</p></div></div>`).join('') || '<p class="text-slate-500">No collections yet.</p>';
+
+      const done = d.done.map((r, idx) => {
+        const shotBtn = (r.hasShot || r.screenshotUrl)
+          ? `<button type="button" onclick="openAgentDoneScreenshot(${idx})" class="mt-1 text-[11px] font-bold text-brand-700 hover:underline">View Saved Screenshot</button>`
+          : '';
+        return `<div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex justify-between gap-2"><div class="min-w-0"><p class="font-bold text-slate-900 truncate">${escapeHtml(r.cxName)}</p><p class="text-slate-500 tabular-nums">${escapeHtml(r.cxNumber)} · ${escapeHtml(r.date)}</p>${shotBtn}</div><div class="text-right shrink-0"><p class="font-extrabold text-emerald-700 tabular-nums">${formatINR(r.amount)}</p><p class="text-[11px] font-bold text-slate-600">${escapeHtml(r.loanStatus || '')}</p></div></div>`;
+      }).join('') || '<p class="text-slate-500">No collections yet.</p>';
+
       box.innerHTML = `<div class="grid grid-cols-2 gap-2"><div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200"><p class="text-[11px] font-bold text-amber-800 uppercase">Pending (${activePending.length})</p><p class="text-sm font-extrabold tabular-nums">${formatINR(pTotal)}</p></div><div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200"><p class="text-[11px] font-bold text-emerald-800 uppercase">Collected (${d.done.length})</p><p class="text-sm font-extrabold tabular-nums">${formatINR(dTotal)}</p></div></div><p class="font-bold text-slate-700 pt-1">Pending / Rejected cases</p>${pend}<p class="font-bold text-slate-700 pt-1">Collections</p>${done}`;
     }
 
+    function fmtDateLabel(ymd) {
+      try {
+        const [y, m, d] = String(ymd).split('-').map(Number);
+        return new Date(y, m - 1, d).toLocaleDateString('en-IN', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' });
+      } catch (e) { return ymd; }
+    }
+
+    function isPrevDate(r) { return (r.payDate || todayYmd()) < todayYmd(); }
+
     function renderAdminView() {
-      const selectedDate = state.adminDate || todayYmd();
+      const today = todayYmd();
+      const selectedDate = state.adminDate || today;
+      // Needs OK = every pending/flagged payment from ANY date (previous-day uploads included)
+      const needsOk = state.records.filter((r) => r.status !== 'approved' && r.status !== 'rejected');
+      const prevPending = needsOk.filter(isPrevDate);
       const dateRecords = state.records.filter((r) => (r.payDate || '') === selectedDate);
-      const pendingItems = dateRecords.filter((r) => r.status !== 'approved' && r.status !== 'rejected');
       const approvedItems = dateRecords.filter((r) => r.status === 'approved');
       const totalCollected = approvedItems.reduce((sum, r) => sum + (Number(r.collectedAmount) || 0), 0);
 
-      document.getElementById('pendingCountBadge').textContent = String(pendingItems.length);
-      document.getElementById('kpiPendingCount').textContent = String(pendingItems.length);
+      document.getElementById('pendingCountBadge').textContent = String(needsOk.length);
+      document.getElementById('kpiPendingCount').textContent = String(needsOk.length);
       document.getElementById('kpiVerifiedCount').textContent = String(approvedItems.length);
       document.getElementById('kpiCollectedTotal').textContent = formatINR(totalCollected);
+      const subEl = document.getElementById('kpiPendingSub');
+      if (subEl) subEl.textContent = prevPending.length
+        ? prevPending.length + ' from previous dates · all dates included'
+        : 'Awaiting Admin "OK" or "Reject" · all dates';
+      const noteEl = document.getElementById('adminDateNote');
+      if (noteEl) noteEl.textContent = state.adminFilter === 'needs_ok'
+        ? 'Needs OK shows pending payments from every date. The date applies to Approved and All.'
+        : 'Showing ' + fmtDateLabel(selectedDate);
 
       const listEl = document.getElementById('adminQueueList');
       if (!listEl) return;
 
-      const visibleRecords = dateRecords.filter((r) => {
-        if (state.adminFilter === 'needs_ok') return r.status !== 'approved' && r.status !== 'rejected';
-        if (state.adminFilter === 'approved') return r.status === 'approved';
-        return true;
-      });
+      let visibleRecords;
+      if (state.adminFilter === 'needs_ok') {
+        visibleRecords = needsOk.slice().sort((a, b) => (b.payDate || today).localeCompare(a.payDate || today));
+      } else if (state.adminFilter === 'approved') {
+        visibleRecords = approvedItems;
+      } else {
+        visibleRecords = dateRecords;
+      }
 
       if (!visibleRecords.length) {
-        listEl.innerHTML = `<div class="p-10 text-center space-y-1"><p class="text-sm font-bold text-slate-800">No payments for ${escapeHtml(selectedDate)}</p><p class="text-xs text-slate-500">New submissions on this date will appear in Needs OK.</p></div>`;
+        listEl.innerHTML = state.adminFilter === 'needs_ok'
+          ? `<div class="p-10 text-center space-y-1"><p class="text-sm font-bold text-slate-800">Nothing waiting for approval</p><p class="text-xs text-slate-500">New and previous-date submissions from agents will appear here.</p></div>`
+          : `<div class="p-10 text-center space-y-1"><p class="text-sm font-bold text-slate-800">No payments for ${escapeHtml(fmtDateLabel(selectedDate))}</p><p class="text-xs text-slate-500">Pick another date, or switch to Needs OK to see every pending payment.</p></div>`;
         return;
       }
+
+      let lastGroup = null;
+      const groupHeader = (r) => {
+        if (state.adminFilter !== 'needs_ok') return '';
+        const d = r.payDate || today;
+        if (d === lastGroup) return '';
+        lastGroup = d;
+        const count = needsOk.filter((x) => (x.payDate || today) === d).length;
+        const prev = d < today;
+        return `<div class="px-4 sm:px-6 py-2 flex items-center justify-between text-xs font-bold ${prev ? 'bg-amber-100/80 text-amber-900' : 'bg-emerald-100/70 text-emerald-900'}"><span>${prev ? 'Previous date · ' : 'Today · '}${escapeHtml(fmtDateLabel(d))}</span><span class="tabular-nums">${count} pending</span></div>`;
+      };
 
       listEl.innerHTML = visibleRecords.map((r) => {
         const isApproved = r.status === 'approved';
         const isRejected = r.status === 'rejected';
         const showDupBadge = r.isDuplicate;
-        const hasImage = Boolean(r.hasShot || r.screenshotDataUrl) && !r.screenshotDeleted;
+        const hasImage = Boolean(r.hasShot || r.screenshotDataUrl || r.thumb || r.screenshotUrl);
 
         const statusPill = isApproved
           ? `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Approved &amp; Saved</span>`
@@ -1025,18 +1200,24 @@
           : '';
 
         const screenshotBlock = hasImage
-          ? `<div class="flex items-center gap-3"><button type="button" onclick="openScreenshotModal('${escapeHtml(r.id)}')" class="w-24 h-16 rounded-xl overflow-hidden border border-slate-200 bg-slate-100 shrink-0 hover:ring-2 hover:ring-brand-500 transition"><img src="${r.screenshotDataUrl || r.thumb || 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='}" alt="Payment screenshot for ${escapeHtml(r.cxNumber)}" class="w-full h-full object-cover" /></button><div class="min-w-0"><button type="button" onclick="openScreenshotModal('${escapeHtml(r.id)}')" class="text-xs font-bold text-brand-700 hover:underline">Preview Image</button><p class="text-[11px] text-slate-500 truncate max-w-[160px]">${escapeHtml(r.screenshotName || 'screenshot')}</p></div></div>`
-          : `<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 border border-slate-200">${isRejected ? 'Rejected' : 'Screenshot Deleted'}</span>`;
+          ? `<div class="flex items-center gap-3"><button type="button" onclick="openScreenshotModal('${escapeHtml(r.id)}')" class="w-24 h-16 rounded-xl overflow-hidden border border-slate-200 bg-slate-100 shrink-0 hover:ring-2 hover:ring-brand-500 transition"><img src="${r.screenshotDataUrl || r.thumb || 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='}" alt="Payment screenshot for ${escapeHtml(r.cxNumber)}" class="w-full h-full object-cover" /></button><div class="min-w-0"><button type="button" onclick="openScreenshotModal('${escapeHtml(r.id)}')" class="text-xs font-bold text-brand-700 hover:underline">${isApproved ? 'View Saved Screenshot' : 'Preview Image'}</button><p class="text-[11px] text-slate-500 truncate max-w-[160px]">${escapeHtml(r.screenshotName || 'screenshot')}</p></div></div>`
+          : `<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 border border-slate-200">No Screenshot</span>`;
+
+        const remarkField = (!isApproved && !isRejected)
+          ? `<div class="mt-2"><input id="remark-${escapeHtml(r.id)}" type="text" value="${escapeHtml(r.adminRemarkDraft !== undefined ? r.adminRemarkDraft : (r.adminRemark || ''))}" oninput="const item = state.records.find(x => x.id === '${escapeHtml(r.id)}'); if (item) item.adminRemarkDraft = this.value;" placeholder="Admin remark (shown to agent if rejected)" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs text-slate-800 placeholder-slate-400 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/15 outline-none" /></div>`
+          : (isRejected && r.adminRemark
+            ? `<div class="mt-2 text-xs text-rose-800 bg-rose-50/70 border border-rose-200 rounded-lg px-3 py-1.5"><strong class="font-bold">Admin Remark:</strong> ${escapeHtml(r.adminRemark)}</div>`
+            : '');
 
         const savingPill = '<span class="text-xs font-bold text-slate-600 bg-slate-100 border border-slate-200 px-3 py-2 rounded-xl">Saving...</span>';
         const defStatus = r.loanStatus || (Number(r.collectedAmount) >= Number(r.cxLoanAmount) ? 'Closed' : 'Part Payment');
         const actionControl = (!isApproved && !isRejected)
           ? `<div class="flex flex-wrap items-center justify-end gap-2"><select id="status-${escapeHtml(r.id)}" class="rounded-lg border border-slate-300 bg-white px-2 py-2 text-xs font-semibold text-slate-800"><option ${defStatus==='Part Payment'?'selected':''}>Part Payment</option><option ${defStatus==='Closed'?'selected':''}>Closed</option></select><button type="button" onclick="handleAdminRejectClick('${escapeHtml(r.id)}')" class="inline-flex items-center justify-center px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold text-white bg-rose-600 hover:bg-rose-700 active:bg-rose-800 shadow-2xs transition cursor-pointer">Reject</button><button type="button" onclick="handleAdminOkClick('${escapeHtml(r.id)}')" class="inline-flex items-center justify-center px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold text-white bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 shadow-2xs transition cursor-pointer">OK</button></div>`
           : (isApproved
-            ? `<span class="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl">Saved · Proof Deleted</span>`
+            ? `<span class="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl">Saved · Proof Kept</span>`
             : `<span class="text-xs font-bold text-rose-700 bg-rose-50 border border-rose-200 px-3 py-1.5 rounded-xl">Rejected · Not in Tracker</span>`);
 
-        return `<div class="p-4 sm:px-6 sm:py-4 hover:bg-slate-50/70 transition"><div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center"><div class="lg:col-span-6 space-y-1"><div class="flex flex-wrap items-center gap-2"><span class="text-xs font-extrabold px-2 py-0.5 rounded bg-brand-50 text-brand-800 border border-brand-200 tabular-nums">CX ${escapeHtml(r.cxNumber)}</span><span class="text-sm font-bold text-slate-900">${escapeHtml(r.cxName)}</span>${statusPill}${dupPill}</div><div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-600 tabular-nums"><span>Loan ID: <strong class="text-slate-800">${escapeHtml(r.loanId)}</strong></span><span>Loan Amt: <strong class="text-slate-800">${formatINR(r.cxLoanAmount)}</strong></span><span>Collected: <strong class="text-emerald-700 font-extrabold">${formatINR(r.collectedAmount)}</strong></span><span>EMP ID: <strong class="text-slate-800">${escapeHtml(r.empId)}</strong></span><span>Caller: <strong class="text-slate-800">${escapeHtml(r.callerName || '-')}</strong></span></div><p class="text-[11px] text-slate-500 tabular-nums">${escapeHtml(r.id)} · ${escapeHtml(r.submittedAt)} · Date: <strong class="text-slate-700">${escapeHtml(r.payDate || '')}</strong> · <span class="font-medium text-slate-600">${escapeHtml(r.sheetSavedLabel)}</span></p></div><div class="lg:col-span-4">${screenshotBlock}</div><div class="lg:col-span-2 flex lg:justify-end items-center">${r.saving ? savingPill : actionControl}</div></div></div>`;
+        return groupHeader(r) + `<div class="p-4 sm:px-6 sm:py-4 hover:bg-white/50 transition"><div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center"><div class="lg:col-span-6 space-y-1"><div class="flex flex-wrap items-center gap-2"><span class="text-xs font-extrabold px-2 py-0.5 rounded bg-brand-50 text-brand-800 border border-brand-200 tabular-nums">CX ${escapeHtml(r.cxNumber)}</span><span class="text-sm font-bold text-slate-900">${escapeHtml(r.cxName)}</span>${statusPill}${dupPill}</div><div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-600 tabular-nums"><span>Loan ID: <strong class="text-slate-800">${escapeHtml(r.loanId)}</strong></span><span>Loan Amt: <strong class="text-slate-800">${formatINR(r.cxLoanAmount)}</strong></span><span>Collected: <strong class="text-emerald-700 font-extrabold">${formatINR(r.collectedAmount)}</strong></span><span>EMP ID: <strong class="text-slate-800">${escapeHtml(r.empId)}</strong></span><span>Caller: <strong class="text-slate-800">${escapeHtml(r.callerName || '-')}</strong></span></div><p class="text-[11px] text-slate-500 tabular-nums">${escapeHtml(r.id)} · ${escapeHtml(r.submittedAt)} · Date: <strong class="text-slate-700">${escapeHtml(r.payDate || '')}</strong>${(!isApproved && !isRejected && isPrevDate(r)) ? ' <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 font-bold">Previous date</span>' : ''} · <span class="font-medium text-slate-600">${escapeHtml(r.sheetSavedLabel)}</span></p>${remarkField}</div><div class="lg:col-span-4">${screenshotBlock}</div><div class="lg:col-span-2 flex lg:justify-end items-center">${r.saving ? savingPill : actionControl}</div></div></div>`;
       }).join('');
     }
 
@@ -1090,8 +1271,9 @@
       setRoleView(initialRole, false);
       renderAll();
       if (initialRole === 'agent' && getSavedEmp()) loadMySubs();
-      setInterval(() => { if (state.role === 'admin' && !document.hidden && !state.records.some((r) => r.saving)) refreshRecords(false); }, 60000);
+      setInterval(() => { if (state.role === 'admin' && !document.hidden && !state.records.some((r) => r.saving)) refreshRecords(false); }, 90000);
     });
   </script>
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8 text-center text-xs font-medium text-slate-600">Kashti 🤝 Sayyam Collections</footer>
 </body>
 </html>
