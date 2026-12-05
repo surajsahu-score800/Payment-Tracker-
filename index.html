@@ -935,9 +935,11 @@
       if (!rec || rec.saving) return;
       const sel = document.getElementById('status-' + rec.id);
       const loanStatus = (sel && sel.value) || rec.loanStatus || 'Part Payment';
+      const remInput = document.getElementById('remark-' + rec.id);
+      const remark = remInput ? remInput.value.trim() : (rec.adminRemarkDraft || '').trim();
       rec.saving = true; closeScreenshotModal(); renderAdminView();
       try {
-        const d = await api(null, { action: 'approve', id: rec.id, loanStatus, ...getAuth() });
+        const d = await api(null, { action: 'approve', id: rec.id, loanStatus, remark, ...getAuth() });
         if (!d.ok) { rec.saving = false; renderAdminView(); showToast('warning', 'Not saved: ' + (d.error || 'server error')); return; }
         if (d.screenshotUrl) rec.screenshotUrl = d.screenshotUrl;
       } catch (err) {
@@ -947,6 +949,7 @@
       rec.status = 'approved';
       rec.loanStatus = loanStatus;
       rec.hasShot = true;
+      rec.adminRemark = remark;
       rec.screenshotDeleted = false;
       rec.sheetSavedLabel = 'Saved in Google Sheet · Screenshot Saved';
       renderAll();
@@ -1075,7 +1078,40 @@
       renderAdminView();
     }
 
-    async function loadMySubs() {
+    function notifyChanges(prev, cur) {
+      if (!prev || !cur) return;
+      const nowPending = {};
+      cur.pending.forEach((r) => { nowPending[r.id] = r; });
+      const msgs = [];
+      let type = 'success';
+      prev.pending.forEach((r) => {
+        const now = nowPending[r.id];
+        if (!now) {
+          msgs.push('Approved: ' + r.cxName + ' (' + formatINR(r.amount) + ')');
+        } else if (now.status === 'rejected' && r.status !== 'rejected') {
+          type = 'warning';
+          msgs.push('Rejected: ' + r.cxName + (now.adminRemark ? ' - ' + now.adminRemark : ''));
+        }
+      });
+      if (msgs.length) showToast(type, msgs.join('  |  '));
+    }
+
+    async function loadMySubs(silent) {
+      if (silent === true) {
+        const emp = getSavedEmp();
+        if (!emp || state.myLoading) return;
+        state.myLoading = true;
+        try {
+          const d = await api({ action: 'byemp', empId: emp });
+          if (d && d.ok) {
+            notifyChanges(state.my, d);
+            state.my = d;
+            renderAgentRecentSubmissions();
+          }
+        } catch (err) { /* keep current list; try again on next tick */ }
+        state.myLoading = false;
+        return;
+      }
       const el = document.getElementById('myEmpInput');
       const emp = (el.value || '').trim().toUpperCase(); el.value = emp;
       if (!emp) { showToast('info', 'Enter your EMP ID first.'); return; }
@@ -1115,7 +1151,7 @@
         const shotBtn = (r.hasShot || r.screenshotUrl)
           ? `<button type="button" onclick="openAgentDoneScreenshot(${idx})" class="mt-1 text-[11px] font-bold text-brand-700 hover:underline">View Saved Screenshot</button>`
           : '';
-        return `<div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex justify-between gap-2"><div class="min-w-0"><p class="font-bold text-slate-900 truncate">${escapeHtml(r.cxName)}</p><p class="text-slate-500 tabular-nums">${escapeHtml(r.cxNumber)} · ${escapeHtml(r.date)}</p>${shotBtn}</div><div class="text-right shrink-0"><p class="font-extrabold text-emerald-700 tabular-nums">${formatINR(r.amount)}</p><p class="text-[11px] font-bold text-slate-600">${escapeHtml(r.loanStatus || '')}</p></div></div>`;
+        return `<div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex justify-between gap-2"><div class="min-w-0"><p class="font-bold text-slate-900 truncate">${escapeHtml(r.cxName)}</p><p class="text-slate-500 tabular-nums">${escapeHtml(r.cxNumber)} · ${escapeHtml(r.date)}</p>${shotBtn}${r.adminRemark ? `<p class="mt-1 text-[11px] text-slate-700 bg-white/80 border border-slate-200 rounded-lg px-2 py-1"><span class="font-bold">Admin Remark:</span> ${escapeHtml(r.adminRemark)}</p>` : ''}</div><div class="text-right shrink-0"><p class="font-extrabold text-emerald-700 tabular-nums">${formatINR(r.amount)}</p><p class="text-[11px] font-bold text-slate-600">${escapeHtml(r.loanStatus || '')}</p></div></div>`;
       }).join('') || '<p class="text-slate-500">No collections yet.</p>';
 
       box.innerHTML = `<div class="grid grid-cols-2 gap-2"><div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200"><p class="text-[11px] font-bold text-amber-800 uppercase">Pending (${activePending.length})</p><p class="text-sm font-extrabold tabular-nums">${formatINR(pTotal)}</p></div><div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200"><p class="text-[11px] font-bold text-emerald-800 uppercase">Collected (${d.done.length})</p><p class="text-sm font-extrabold tabular-nums">${formatINR(dTotal)}</p></div></div><p class="font-bold text-slate-700 pt-1">Pending / Rejected cases</p>${pend}<p class="font-bold text-slate-700 pt-1">Collections</p>${done}`;
@@ -1204,8 +1240,8 @@
           : `<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 border border-slate-200">No Screenshot</span>`;
 
         const remarkField = (!isApproved && !isRejected)
-          ? `<div class="mt-2"><input id="remark-${escapeHtml(r.id)}" type="text" value="${escapeHtml(r.adminRemarkDraft !== undefined ? r.adminRemarkDraft : (r.adminRemark || ''))}" oninput="const item = state.records.find(x => x.id === '${escapeHtml(r.id)}'); if (item) item.adminRemarkDraft = this.value;" placeholder="Admin remark (shown to agent if rejected)" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs text-slate-800 placeholder-slate-400 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/15 outline-none" /></div>`
-          : (isRejected && r.adminRemark
+          ? `<div class="mt-2"><input id="remark-${escapeHtml(r.id)}" type="text" value="${escapeHtml(r.adminRemarkDraft !== undefined ? r.adminRemarkDraft : (r.adminRemark || ''))}" oninput="const item = state.records.find(x => x.id === '${escapeHtml(r.id)}'); if (item) item.adminRemarkDraft = this.value;" placeholder="Admin remark (agent can see this)" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs text-slate-800 placeholder-slate-400 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/15 outline-none" /></div>`
+          : ((isRejected || isApproved) && r.adminRemark
             ? `<div class="mt-2 text-xs text-rose-800 bg-rose-50/70 border border-rose-200 rounded-lg px-3 py-1.5"><strong class="font-bold">Admin Remark:</strong> ${escapeHtml(r.adminRemark)}</div>`
             : '');
 
@@ -1271,6 +1307,14 @@
       setRoleView(initialRole, false);
       renderAll();
       if (initialRole === 'agent' && getSavedEmp()) loadMySubs();
+      // Agent page: auto-refresh while there are payments waiting for the admin
+      setInterval(() => {
+        if (state.role !== 'agent' || document.hidden || !state.my) return;
+        if (state.my.pending.some((r) => r.status !== 'rejected')) loadMySubs(true);
+      }, 20000);
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && state.role === 'agent' && getSavedEmp() && state.my) loadMySubs(true);
+      });
       setInterval(() => { if (state.role === 'admin' && !document.hidden && !state.records.some((r) => r.saving)) refreshRecords(false); }, 90000);
     });
   </script>
